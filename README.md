@@ -447,6 +447,10 @@ node tools/build.mjs
             <a href="你的主页网址" target="_blank" rel="noopener"><svg class="hero-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.242 13.769 0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>Google Scholar</a>
     ```
 
+- **头像下面那行跳舞的小人** `class="dancing-men"`：福尔摩斯故事《跳舞的小人》（1903）里的密码，每个小人是一个字母，举旗表示一个单词结束；鼠标移上去（手机上点一下）会显示字母。由 `dancing-men.js` 画出来。换一句话就改 `data-message="ELEMENTARY"`，注意：
+  - **只能用这 11 个已经画好的字母：A C E H L M N O R T Y**，其余字母会被跳过。原著一共出现过 18 个字母，另外 7 个（B D G I P S V）要用时在 `dancing-men.js` 的 `FIGURES` 里照原著插图补画；F J K Q U W X Z 原著里没有，不要自己编。
+  - 头像宽度下**最多放 10 个字母**左右，再长就会超出头像。
+  - 不想要了就删掉这一行 `<button>`。
 - **"欢迎合作"那句话** `class="hero-open"`：想改措辞或暂时去掉，直接改或删这一整段 `<p>`。Contact 里还有一句同样的 `class="contact-open"`，要一起改。
 
 ### 6.3 About 和 Research
@@ -1170,6 +1174,8 @@ node tests/lattice-core.test.js
 ├── lattice-core.js       概念格演示：概念、蕴含规则、图的层次布局的计算（纯函数，有测试保护）
 ├── constellation.html    Constellation 页：每完成一天就点亮一颗星星的打卡工具
 ├── constellation.js      Constellation：星图的绘制、打卡/撤销请求（Worker 地址 API_BASE 在文件开头）
+├── 404.html              网址不存在时显示的页面（"消失的页面一案"）；里面的路径都以 / 开头，不能改成相对路径
+├── dancing-men.js        《跳舞的小人》密码：把 data-message 里的文字画成小人（主页头像下方和 404 页，见 6.2）
 ├── analytics.js          GoatCounter 统计（站点代码 GOATCOUNTER_CODE 在文件开头）
 ├── visitors.js           访客地图：记录一次访问、画地图（Worker 地址 API_BASE 在文件开头）
 ├── data/

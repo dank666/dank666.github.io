@@ -613,6 +613,73 @@
       border-radius: 50%;
     }
 
+    /* Under the portrait: a word in the cipher of the Dancing Men (drawn by
+       dancing-men.js), as wide as the portrait and as quiet as the contact
+       row. Pointing at it or tapping it shows the letters; the space for them
+       is always there, so nothing moves. */
+    .dancing-men {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      margin: 22px 0 0;
+      /* On the right, room for the flag of the last man. */
+      padding: 0 4px 0 0;
+      border: 0;
+      background: none;
+      color: var(--muted);
+      cursor: help;
+    }
+
+    .man {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .man svg {
+      width: var(--man, 18px);
+      aspect-ratio: 24 / 40;
+      overflow: visible;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .man circle {
+      fill: currentColor;
+      stroke: none;
+    }
+
+    .man-letter {
+      font-family: var(--font-display);
+      font-size: 0.86rem;
+      line-height: 1.2;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .dancing-men.is-solved {
+      color: var(--accent);
+    }
+
+    .dancing-men.is-solved .man-letter {
+      opacity: 1;
+      transition-delay: calc(var(--i) * 45ms);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .dancing-men.is-solved .man svg {
+        animation: man-hop 0.42s ease calc(var(--i) * 45ms);
+      }
+    }
+
+    @keyframes man-hop {
+      40% { transform: translateY(-5px); }
+    }
+
     /* Keep these from leaving a word or two alone on the last line
        (browsers without support just wrap normally). */
     .hero-lede,
@@ -1276,6 +1343,10 @@
         height: 160px;
       }
 
+      .dancing-men {
+        --man: 15px;
+      }
+
       .section {
         display: block;
         padding: 44px 0;
@@ -1327,8 +1398,22 @@
       }
 
       .avatar-wrap {
+        flex: none;
         width: 96px;
         height: 96px;
+      }
+
+      /* The cipher goes into the space beside the small avatar. */
+      .hero-side {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+
+      .dancing-men {
+        flex: 1 1 0;
+        max-width: 180px;
+        margin: 12px 0 0;
       }
     }
   </style>
@@ -1885,11 +1970,14 @@
   <main class="container" id="main-content">
     <section class="hero">
       <div class="hero-card">
-        <div class="avatar-wrap">
-          <picture>
-            <source srcset="images/avatar.webp" type="image/webp" />
-            <img class="avatar" src="images/avatar.jpg" alt="Portrait of Tejing Wang" width="700" height="700" fetchpriority="high" />
-          </picture>
+        <div class="hero-side">
+          <div class="avatar-wrap">
+            <picture>
+              <source srcset="images/avatar.webp" type="image/webp" />
+              <img class="avatar" src="images/avatar.jpg" alt="Portrait of Tejing Wang" width="700" height="700" fetchpriority="high" />
+            </picture>
+          </div>
+          <button class="dancing-men" type="button" data-message="ELEMENTARY"></button>
         </div>
 
         <div class="hero-text">
@@ -2815,6 +2903,7 @@
   })();
   </script>
   <script src="visitors.js" defer></script>
+  <script src="dancing-men.js" defer></script>
   <script src="analytics.js" defer></script>
 </body>
 </html>
