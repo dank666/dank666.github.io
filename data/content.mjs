@@ -125,9 +125,9 @@ export const publications = [
   {
     status: "under-review",
     title: {
-      en: "Leveraging Large Language Models and Three-Way Concept Analysis for Automated Geography Multiple-Choice Question Answering",
+      en: "Leveraging Large Language Model and Three-Way Concept Analysis for Automated Geography Multiple-Choice Question Answering",
       zh: "融合大语言模型与三支概念分析的地理多选题自动解答",
-      de: "Leveraging Large Language Models and Three-Way Concept Analysis for Automated Geography Multiple-Choice Question Answering"
+      de: "Leveraging Large Language Model and Three-Way Concept Analysis for Automated Geography Multiple-Choice Question Answering"
     },
     meta: {
       en: "First author · <em>Applied Soft Computing</em>",
