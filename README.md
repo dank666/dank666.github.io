@@ -1116,6 +1116,14 @@ curl -s https://constellation-log.<你的子域>.workers.dev/checkins -H "Origin
 
 深色模式**基本不需要单独维护**：只要你写的样式用的是上面的变量（`var(--bg)`、`var(--accent)`…），就会自动跟随。所以**新写样式时不要写死颜色**（比如 `#ffffff`），否则深色模式下会出现刺眼的白块。上面 15.1 列出的三处是历史遗留的例外，改背景色时要单独照顾。
 
+**首屏的星空（只在深色模式）**由 `night-sky.js` 画：数据就是 Constellation 页的打卡记录（[第 14 节](#14-constellation-打卡cloudflare-worker)），每打卡一天多一颗星，排列方式也和那一页相同；第 7、30、100…颗是金色的。
+
+- 打开页面时按日期顺序逐颗点亮一次，之后静止。系统设置了"减少动态效果"时直接显示完整的星空。
+- 窗口宽度 1100px 以上时，星座画在文字右侧；更窄时没有空位，星星散布在整个首屏，不画连线。离文字太近的星星不显示。
+- 浅色模式下不请求数据、不画任何东西；后端连不上时页面只是没有星星，不会报错。
+- **排列公式和 `constellation.js` 里的是同一套**，改一边要同时改另一边，否则两页的星座形状会不一样。
+- 不想要了就删掉 `index.html` 末尾的 `<script src="night-sky.js" defer></script>`。
+
 ---
 
 ## 16. 自动检查和测试
@@ -1176,6 +1184,7 @@ node tests/lattice-core.test.js
 ├── constellation.js      Constellation：星图的绘制、打卡/撤销请求（Worker 地址 API_BASE 在文件开头）
 ├── 404.html              网址不存在时显示的页面（"消失的页面一案"）；里面的路径都以 / 开头，不能改成相对路径
 ├── dancing-men.js        《跳舞的小人》密码：把 data-message 里的文字画成小人（主页头像下方和 404 页，见 6.2）
+├── night-sky.js          主页首屏的星空（只在深色模式，数据来自 Constellation 打卡，见 15.3）
 ├── analytics.js          GoatCounter 统计（站点代码 GOATCOUNTER_CODE 在文件开头）
 ├── visitors.js           访客地图：记录一次访问、画地图（Worker 地址 API_BASE 在文件开头）
 ├── data/

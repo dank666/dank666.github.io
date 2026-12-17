@@ -585,7 +585,20 @@
     }
 
     .hero {
+      position: relative;
+      z-index: 0;
       padding: 64px 0 56px;
+    }
+
+    /* Dark mode only, drawn by night-sky.js: the stars of the Constellation
+       page, faint, across the full width of the window behind the hero. */
+    .night-sky {
+      position: absolute;
+      top: 0;
+      z-index: -1;
+      pointer-events: none;
+      -webkit-mask-image: linear-gradient(#000 70%, transparent);
+      mask-image: linear-gradient(#000 70%, transparent);
     }
 
     /* Same two columns as the sections below: the avatar sits in the label
@@ -2904,6 +2917,7 @@
   </script>
   <script src="visitors.js" defer></script>
   <script src="dancing-men.js" defer></script>
+  <script src="night-sky.js" defer></script>
   <script src="analytics.js" defer></script>
 </body>
 </html>
