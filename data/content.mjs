@@ -20,6 +20,22 @@ export const NEWS_VISIBLE = 3;
 
 export const news = [
   {
+    date: "2026-11",
+    text: {
+      en: "Submitted my first-author survey on planning, memory, and verification in neuro-symbolic agentic AI to <em>ACM Computing Surveys</em>.",
+      zh: "以第一作者身份将神经符号智能体综述投稿至 <em>ACM Computing Surveys</em>。",
+      de: "Meinen Übersichtsartikel in Erstautorschaft zu Planung, Gedächtnis und Verifikation in der neurosymbolischen agentischen KI bei <em>ACM Computing Surveys</em> eingereicht."
+    }
+  },
+  {
+    date: "2026-10",
+    text: {
+      en: "Submitted my sole-author paper on fusing the judgements of large language models to <em>Information Sciences</em>.",
+      zh: "以独立作者身份将关于融合大语言模型判断的论文投稿至 <em>Information Sciences</em>。",
+      de: "Meinen in Alleinautorschaft verfassten Artikel über die Zusammenführung der Urteile großer Sprachmodelle bei <em>Information Sciences</em> eingereicht."
+    }
+  },
+  {
     date: "2026-09",
     text: {
       en: "Admitted to the academic master’s program at Shaanxi Normal University (starting Sep 2027), advised by Prof. Fei Hao.",
@@ -33,14 +49,6 @@ export const news = [
       en: "Concluded my undergraduate research assistantship at Xidian University with Prof. Zhihan Lyu.",
       zh: "结束了在西安电子科技大学吕智涵教授课题组的本科生科研助理工作。",
       de: "Meine Tätigkeit als studentische Forschungshilfskraft an der Xidian University bei Prof. Zhihan Lyu ist abgeschlossen."
-    }
-  },
-  {
-    date: "2026-08",
-    text: {
-      en: "Finalized the research scope for a survey on neuro-symbolic agentic AI, organized around planning, memory, and safety/verification.",
-      zh: "确定了神经符号智能体综述的研究范围，围绕规划、记忆与安全/验证三部分展开。",
-      de: "Den Themenumfang für einen Übersichtsartikel zu neurosymbolischer agentischer KI festgelegt – gegliedert nach Planung, Gedächtnis sowie Sicherheit/Verifikation."
     }
   },
   {
@@ -87,11 +95,30 @@ export const SHOW_PLACEHOLDER_LINKS = false;
 
 export const publications = [
   {
-    status: "in-preparation",
+    status: "under-review",
     title: {
-      en: "A Survey of Neuro-Symbolic Agents",
-      zh: "神经符号智能体综述",
-      de: "A Survey of Neuro-Symbolic Agents"
+      en: "Neuro-Symbolic Agentic AI: A Survey on Planning, Memory, and Verification",
+      zh: "神经符号智能体：规划、记忆与验证综述",
+      de: "Neuro-Symbolic Agentic AI: A Survey on Planning, Memory, and Verification"
+    },
+    meta: {
+      en: "First author · <em>ACM Computing Surveys</em>",
+      zh: "第一作者 · <em>ACM Computing Surveys</em>",
+      de: "Erstautorschaft · <em>ACM Computing Surveys</em>"
+    },
+    links: { pdf: "", arxiv: "", code: "", bibtex: "" }
+  },
+  {
+    status: "under-review",
+    title: {
+      en: "When Is Voting Enough? Fusing the Judgements of Large Language Models on Single and Set-Valued Answers",
+      zh: "何时投票就够了？融合大语言模型在单一答案与集合型答案上的判断",
+      de: "When Is Voting Enough? Fusing the Judgements of Large Language Models on Single and Set-Valued Answers"
+    },
+    meta: {
+      en: "Sole author · <em>Information Sciences</em>",
+      zh: "独立作者 · <em>Information Sciences</em>",
+      de: "Alleinautorschaft · <em>Information Sciences</em>"
     },
     links: { pdf: "", arxiv: "", code: "", bibtex: "" }
   },
@@ -203,16 +230,16 @@ export const projects = [
       de: "Forschungsarbeit in Erstautorschaft · In Begutachtung bei <em>Applied Soft Computing</em> · Betreuung: <a href=\"https://fhaocs.github.io/\" target=\"_blank\">Prof. Fei Hao</a>"
     },
     description: {
-      en: "A system that answers geography multiple-choice questions by combining a large language model with three-way concept analysis. It turns implicit textbook knowledge into explicit decision rules — an attempt to ground a black-box model in reasoning that a person can inspect.",
-      zh: "一个回答地理选择题的系统，把大语言模型与三支概念分析结合起来，将教材中隐含的知识转化为显式的决策规则——尝试让“黑箱”模型的推理过程变得可以被人检查。",
-      de: "Ein System, das Multiple-Choice-Fragen der Geographie beantwortet, indem es ein großes Sprachmodell mit der Drei-Wege-Begriffsanalyse verbindet. Es überführt implizites Lehrbuchwissen in explizite Entscheidungsregeln – ein Versuch, ein Blackbox-Modell auf Schlussfolgerungen zu stützen, die ein Mensch nachprüfen kann."
+      en: "A system that answers geography multiple-choice questions by combining a large language model with three-way concept analysis. The model judges every option against the conditions that a correct answer must satisfy, and three-way concept analysis derives the answer from these judgements, so a person can inspect what each answer rests on.",
+      zh: "一个回答地理选择题的系统，把大语言模型与三支概念分析结合起来：模型判断每个选项是否满足正确答案应当具备的条件，三支概念分析再根据这些判断得出答案，因此每个答案都有据可查。",
+      de: "Ein System, das Multiple-Choice-Fragen der Geographie beantwortet, indem es ein großes Sprachmodell mit der Drei-Wege-Begriffsanalyse verbindet. Das Modell beurteilt jede Option anhand der Bedingungen, die eine richtige Antwort erfüllen muss, und die Drei-Wege-Begriffsanalyse leitet aus diesen Urteilen die Antwort ab. So kann ein Mensch nachprüfen, worauf jede Antwort beruht."
     },
     figure: {
       type: "flow",
       steps: [
-        { label: { en: "Input", zh: "输入", de: "Eingabe" }, title: { en: "Textbook knowledge + question", zh: "教材知识 + 题目", de: "Lehrbuchwissen + Frage" } },
+        { label: { en: "Input", zh: "输入", de: "Eingabe" }, title: { en: "Curriculum knowledge + question", zh: "课标知识 + 题目", de: "Lehrplanwissen + Frage" } },
         { label: { en: "Method", zh: "方法", de: "Methode" }, title: { en: "LLM + three-way concept analysis", zh: "大语言模型 + 三支概念分析", de: "LLM + Drei-Wege-Begriffsanalyse" } },
-        { label: { en: "Output", zh: "输出", de: "Ausgabe" }, title: { en: "Explicit decision rules → answer", zh: "显式决策规则 → 作答", de: "Explizite Entscheidungsregeln → Antwort" } }
+        { label: { en: "Output", zh: "输出", de: "Ausgabe" }, title: { en: "Three-valued judgements → answer", zh: "三值判断 → 作答", de: "Dreiwertige Urteile → Antwort" } }
       ],
       caption: { en: "Schematic overview of the approach.", zh: "方法示意图。", de: "Schematische Übersicht des Ansatzes." }
     }

@@ -1967,29 +1967,31 @@
         <div class="card">
           <p class="lang-en">
             My research asks how symbolic, structured knowledge can make large language model systems
-            more interpretable and controllable. In my undergraduate work on automated geography
-            question answering, I combined large language models with three-way concept analysis to
-            turn implicit textbook knowledge into explicit decision rules — an early attempt at
-            grounding a black-box model in something a person can inspect and reason about.
+            more interpretable and controllable. In my work on automated geography question answering,
+            a large language model judges every option against the conditions that a correct answer must
+            satisfy, and three-way concept analysis derives the answer from these judgements. The
+            knowledge comes from the model, the decision is made by a formal structure, and a person
+            can inspect the judgements behind each answer.
           </p>
           <p class="lang-zh">
-            我关心的问题是：结构化的符号知识如何能让大语言模型系统变得更可解释、更可控。在本科阶段的地理自动解题研究中，我把大语言模型与三支概念分析结合起来，把教材中隐含的知识转化为显式的决策规则——这是我第一次尝试让一个“黑箱”模型的推理过程变得可以被人检查和追问。
+            我关心的问题是：结构化的符号知识如何能让大语言模型系统变得更可解释、更可控。在地理试题自动解答的研究中，大语言模型判断每个选项是否满足正确答案应当具备的条件，三支概念分析再根据这些判断得出答案。知识来自模型，结论由形式结构给出，每个答案背后的判断都可以被人检查。
           </p>
           <p class="lang-de">
-            Meine Forschung fragt, wie symbolisches, strukturiertes Wissen Systeme auf Basis großer Sprachmodelle interpretierbarer und kontrollierbarer machen kann. In meiner Arbeit im Bachelorstudium zur automatisierten Beantwortung von Geographiefragen habe ich große Sprachmodelle mit der Drei-Wege-Begriffsanalyse (Three-Way Concept Analysis) verbunden, um implizites Lehrbuchwissen in explizite Entscheidungsregeln zu überführen – ein früher Versuch, ein Blackbox-Modell auf etwas zu stützen, das ein Mensch nachprüfen und nachvollziehen kann.
+            Meine Forschung fragt, wie symbolisches, strukturiertes Wissen Systeme auf Basis großer Sprachmodelle interpretierbarer und kontrollierbarer machen kann. In meiner Arbeit zur automatisierten Beantwortung von Geographiefragen beurteilt ein großes Sprachmodell jede Option anhand der Bedingungen, die eine richtige Antwort erfüllen muss, und die Drei-Wege-Begriffsanalyse (Three-Way Concept Analysis) leitet aus diesen Urteilen die Antwort ab. Das Wissen kommt vom Modell, die Entscheidung trifft eine formale Struktur, und ein Mensch kann die Urteile hinter jeder Antwort nachprüfen.
           </p>
           <p class="lang-en">
-            This concern with structure carries into my current work: a survey of neuro-symbolic
-            agentic AI, organized around planning, memory, and safety/verification, and a longer-term
-            interest of mine in graph-based concept cognition learning — using graph structures to
-            represent and reason over concepts, in the same spirit as how three-way concept analysis
-            represents formal contexts.
+            Two later papers carry this question further. One is a survey of neuro-symbolic agentic AI.
+            It places 202 works on planning, memory, and verification in one framework, and finds that
+            the symbolic layer mostly relocates the risk of a wrong action rather than removing it. The
+            other studies how to fuse the judgements of several large language models. For a single
+            answer, voting is enough; for a set of answers, the rule that turns judgements into a
+            decision matters more than how the models are weighted.
           </p>
           <p class="lang-zh">
-            这种对“结构”的关注延续到了我目前的工作中：一篇聚焦规划、记忆与安全/验证的神经符号智能体综述，以及我更长期的兴趣方向——图概念认知学习，即用图结构来表示和推理概念，其思路与三支概念分析表示形式背景的方式一脉相承。
+            之后的两篇论文沿着这个问题继续展开。一篇是神经符号智能体综述，把规划、记忆与验证三个方向的 202 项工作放进同一个框架，发现符号层大多只是转移了智能体采取错误行动的风险，而没有消除它。另一篇研究如何融合多个大语言模型的判断：答案只有一个时，投票就够了；答案是一个集合时，由判断得出结论的规则比各个模型的权重更重要。
           </p>
           <p class="lang-de">
-            Dieses Interesse an Struktur prägt auch meine aktuelle Arbeit: einen Übersichtsartikel zu neurosymbolischer agentischer KI, gegliedert nach Planung, Gedächtnis sowie Sicherheit/Verifikation, und mein längerfristiges Interesse am graphbasierten kognitiven Begriffslernen – Graphstrukturen zu nutzen, um Begriffe darzustellen und über sie zu schließen, im selben Geist, in dem die Drei-Wege-Begriffsanalyse formale Kontexte darstellt.
+            Zwei spätere Artikel führen diese Frage weiter. Der eine ist ein Übersichtsartikel zu neurosymbolischer agentischer KI. Er ordnet 202 Arbeiten zu Planung, Gedächtnis und Verifikation in einen gemeinsamen Rahmen ein und zeigt, dass die symbolische Schicht das Risiko falscher Handlungen meist nur verlagert, statt es zu beseitigen. Der andere untersucht, wie sich die Urteile mehrerer großer Sprachmodelle zusammenführen lassen: Bei einer einzelnen Antwort genügt eine Abstimmung; besteht die Antwort aus einer Menge, ist die Entscheidungsregel wichtiger als die Gewichtung der Modelle.
           </p>
           <p class="lang-en">
             Going forward, I want to use formal concept structures to audit and repair what large
@@ -1998,19 +2000,21 @@
             reference against which a model’s answers can be checked, so that the gaps and
             contradictions in its conceptual knowledge can be located and then corrected, not just
             observed. This is the question I want to work on through my master’s and on into a Ph.D.
+            Alongside it, I keep a longer-term interest in graph-based concept cognition learning,
+            which uses graph structures to represent and reason over concepts.
           </p>
           <p class="lang-zh">
-            接下来，我希望用形式化的概念结构去审计和修正大语言模型的概念知识。概念格明确给出了一个概念包含哪些对象、由哪些属性定义，以及概念之间的层次关系——它可以作为一个精确的参照，用来检验模型的回答，从而定位模型概念知识中的缺失与矛盾，并进一步加以修正，而不只是指出问题。这是我希望在硕士阶段展开、并延续到博士阶段的问题。
+            接下来，我希望用形式化的概念结构去审计和修正大语言模型的概念知识。概念格明确给出了一个概念包含哪些对象、由哪些属性定义，以及概念之间的层次关系——它可以作为一个精确的参照，用来检验模型的回答，从而定位模型概念知识中的缺失与矛盾，并进一步加以修正，而不只是指出问题。这是我希望在硕士阶段展开、并延续到博士阶段的问题。与此同时，我也长期关注图概念认知学习，即用图结构来表示和推理概念。
           </p>
           <p class="lang-de">
-            Künftig möchte ich formale Begriffsstrukturen nutzen, um das begriffliche Wissen großer Sprachmodelle zu prüfen und zu korrigieren. Ein Begriffsverband legt genau fest, welche Gegenstände unter einen Begriff fallen, welche Merkmale ihn bestimmen und wie die Begriffe geordnet sind – eine präzise Referenz, an der sich die Antworten eines Modells messen lassen, sodass Lücken und Widersprüche in seinem Begriffswissen gefunden und anschließend behoben werden können, statt sie nur festzustellen. Dieser Frage möchte ich im Masterstudium und darüber hinaus in einer Promotion nachgehen.
+            Künftig möchte ich formale Begriffsstrukturen nutzen, um das begriffliche Wissen großer Sprachmodelle zu prüfen und zu korrigieren. Ein Begriffsverband legt genau fest, welche Gegenstände unter einen Begriff fallen, welche Merkmale ihn bestimmen und wie die Begriffe geordnet sind – eine präzise Referenz, an der sich die Antworten eines Modells messen lassen, sodass Lücken und Widersprüche in seinem Begriffswissen gefunden und anschließend behoben werden können, statt sie nur festzustellen. Dieser Frage möchte ich im Masterstudium und darüber hinaus in einer Promotion nachgehen. Daneben interessiere ich mich längerfristig für das graphbasierte kognitive Begriffslernen, das Begriffe mit Graphstrukturen darstellt und über sie schließt.
           </p>
           <p class="lang-en">
             You can find the papers behind this work, organized by project with my own reading notes,
             in my <a href="reading.html">Notes</a> section.
           </p>
           <p class="lang-zh">
-            这些工作背后阅读过的论文，按项目分类并附有我的阅读笔记，可以在我的<a href="reading.html">笔记</a>栏目中查看。
+            与这些工作相关的论文，按项目分类并附有我的阅读笔记，可以在我的<a href="reading.html">笔记</a>栏目中查看。
           </p>
           <p class="lang-de">
             Die Artikel hinter dieser Arbeit, nach Projekten geordnet und mit meinen eigenen Lesenotizen versehen, finden Sie in meinen <a href="reading.html">Notizen</a>.
@@ -2027,6 +2031,28 @@
       <!-- BEGIN GENERATED: publications — edit data/content.mjs, then run "node tools/build.mjs" -->
       <div class="list">
         <div class="publication-item pub-card">
+          <div class="publication-title lang-en">Neuro-Symbolic Agentic AI: A Survey on Planning, Memory, and Verification</div>
+          <div class="publication-title lang-zh">神经符号智能体：规划、记忆与验证综述</div>
+          <div class="publication-title lang-de">Neuro-Symbolic Agentic AI: A Survey on Planning, Memory, and Verification</div>
+          <div class="pub-status-row">
+            <span class="status-pill status-under-review"><span class="lang-en">Under Review</span><span class="lang-zh">审稿中</span><span class="lang-de">In Begutachtung</span></span>
+            <span class="publication-meta lang-en">First author · <em>ACM Computing Surveys</em></span>
+            <span class="publication-meta lang-zh">第一作者 · <em>ACM Computing Surveys</em></span>
+            <span class="publication-meta lang-de">Erstautorschaft · <em>ACM Computing Surveys</em></span>
+          </div>
+        </div>
+        <div class="publication-item pub-card">
+          <div class="publication-title lang-en">When Is Voting Enough? Fusing the Judgements of Large Language Models on Single and Set-Valued Answers</div>
+          <div class="publication-title lang-zh">何时投票就够了？融合大语言模型在单一答案与集合型答案上的判断</div>
+          <div class="publication-title lang-de">When Is Voting Enough? Fusing the Judgements of Large Language Models on Single and Set-Valued Answers</div>
+          <div class="pub-status-row">
+            <span class="status-pill status-under-review"><span class="lang-en">Under Review</span><span class="lang-zh">审稿中</span><span class="lang-de">In Begutachtung</span></span>
+            <span class="publication-meta lang-en">Sole author · <em>Information Sciences</em></span>
+            <span class="publication-meta lang-zh">独立作者 · <em>Information Sciences</em></span>
+            <span class="publication-meta lang-de">Alleinautorschaft · <em>Information Sciences</em></span>
+          </div>
+        </div>
+        <div class="publication-item pub-card">
           <div class="publication-title lang-en">Leveraging Large Language Models and Three-Way Concept Analysis for Automated Geography Multiple-Choice Question Answering</div>
           <div class="publication-title lang-zh">融合大语言模型与三支概念分析的地理多选题自动解答</div>
           <div class="publication-title lang-de">Leveraging Large Language Models and Three-Way Concept Analysis for Automated Geography Multiple-Choice Question Answering</div>
@@ -2039,14 +2065,6 @@
         </div>
         <span class="sr-only" id="bibStatus" role="status" aria-live="polite"></span>
       </div>
-      <h3 class="pub-subhead"><span class="lang-en">Manuscripts in Preparation</span><span class="lang-zh">撰写中的稿件</span><span class="lang-de">Manuskripte in Vorbereitung</span></h3>
-      <div class="list">
-        <div class="publication-item pub-card">
-          <div class="publication-title lang-en">A Survey of Neuro-Symbolic Agents</div>
-          <div class="publication-title lang-zh">神经符号智能体综述</div>
-          <div class="publication-title lang-de">A Survey of Neuro-Symbolic Agents</div>
-        </div>
-      </div>
       <!-- END GENERATED: publications -->
     </section>
 
@@ -2058,6 +2076,22 @@
       <!-- BEGIN GENERATED: news — edit data/content.mjs, then run "node tools/build.mjs" -->
       <div class="timeline">
         <div class="timeline-item">
+          <div class="timeline-meta lang-en"><span>Nov 2026</span></div>
+          <div class="timeline-meta lang-zh"><span>2026 年 11 月</span></div>
+          <div class="timeline-meta lang-de"><span>Nov. 2026</span></div>
+          <p class="lang-en">Submitted my first-author survey on planning, memory, and verification in neuro-symbolic agentic AI to <em>ACM Computing Surveys</em>.</p>
+          <p class="lang-zh">以第一作者身份将神经符号智能体综述投稿至 <em>ACM Computing Surveys</em>。</p>
+          <p class="lang-de">Meinen Übersichtsartikel in Erstautorschaft zu Planung, Gedächtnis und Verifikation in der neurosymbolischen agentischen KI bei <em>ACM Computing Surveys</em> eingereicht.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-meta lang-en"><span>Oct 2026</span></div>
+          <div class="timeline-meta lang-zh"><span>2026 年 10 月</span></div>
+          <div class="timeline-meta lang-de"><span>Okt. 2026</span></div>
+          <p class="lang-en">Submitted my sole-author paper on fusing the judgements of large language models to <em>Information Sciences</em>.</p>
+          <p class="lang-zh">以独立作者身份将关于融合大语言模型判断的论文投稿至 <em>Information Sciences</em>。</p>
+          <p class="lang-de">Meinen in Alleinautorschaft verfassten Artikel über die Zusammenführung der Urteile großer Sprachmodelle bei <em>Information Sciences</em> eingereicht.</p>
+        </div>
+        <div class="timeline-item">
           <div class="timeline-meta lang-en"><span>Sep 2026</span></div>
           <div class="timeline-meta lang-zh"><span>2026 年 9 月</span></div>
           <div class="timeline-meta lang-de"><span>Sept. 2026</span></div>
@@ -2065,23 +2099,15 @@
           <p class="lang-zh">获得陕西师范大学学术型硕士录取资格，2027 年 9 月入学，导师为郝飞教授。</p>
           <p class="lang-de">Zulassung zum forschungsorientierten Masterstudiengang an der Shaanxi Normal University (Beginn: Sept. 2027), betreut von Prof. Fei Hao.</p>
         </div>
-        <div class="timeline-item">
-          <div class="timeline-meta lang-en"><span>Sep 2026</span></div>
-          <div class="timeline-meta lang-zh"><span>2026 年 9 月</span></div>
-          <div class="timeline-meta lang-de"><span>Sept. 2026</span></div>
-          <p class="lang-en">Concluded my undergraduate research assistantship at Xidian University with Prof. Zhihan Lyu.</p>
-          <p class="lang-zh">结束了在西安电子科技大学吕智涵教授课题组的本科生科研助理工作。</p>
-          <p class="lang-de">Meine Tätigkeit als studentische Forschungshilfskraft an der Xidian University bei Prof. Zhihan Lyu ist abgeschlossen.</p>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-meta lang-en"><span>Aug 2026</span></div>
-          <div class="timeline-meta lang-zh"><span>2026 年 8 月</span></div>
-          <div class="timeline-meta lang-de"><span>Aug. 2026</span></div>
-          <p class="lang-en">Finalized the research scope for a survey on neuro-symbolic agentic AI, organized around planning, memory, and safety/verification.</p>
-          <p class="lang-zh">确定了神经符号智能体综述的研究范围，围绕规划、记忆与安全/验证三部分展开。</p>
-          <p class="lang-de">Den Themenumfang für einen Übersichtsartikel zu neurosymbolischer agentischer KI festgelegt – gegliedert nach Planung, Gedächtnis sowie Sicherheit/Verifikation.</p>
-        </div>
         <div class="timeline-more" id="newsMore" hidden>
+          <div class="timeline-item">
+            <div class="timeline-meta lang-en"><span>Sep 2026</span></div>
+            <div class="timeline-meta lang-zh"><span>2026 年 9 月</span></div>
+            <div class="timeline-meta lang-de"><span>Sept. 2026</span></div>
+            <p class="lang-en">Concluded my undergraduate research assistantship at Xidian University with Prof. Zhihan Lyu.</p>
+            <p class="lang-zh">结束了在西安电子科技大学吕智涵教授课题组的本科生科研助理工作。</p>
+            <p class="lang-de">Meine Tätigkeit als studentische Forschungshilfskraft an der Xidian University bei Prof. Zhihan Lyu ist abgeschlossen.</p>
+          </div>
           <div class="timeline-item">
             <div class="timeline-meta lang-en"><span>Mar 2026</span></div>
             <div class="timeline-meta lang-zh"><span>2026 年 3 月</span></div>
@@ -2255,14 +2281,14 @@
           <p class="project-tagline lang-en">First-author research · Under review at <em>Applied Soft Computing</em> · Advisor: <a href="https://fhaocs.github.io/" target="_blank">Prof. Fei Hao</a></p>
           <p class="project-tagline lang-zh">第一作者研究工作 · <em>Applied Soft Computing</em> 审稿中 · 导师：<a href="https://fhaocs.github.io/" target="_blank">郝飞教授</a></p>
           <p class="project-tagline lang-de">Forschungsarbeit in Erstautorschaft · In Begutachtung bei <em>Applied Soft Computing</em> · Betreuung: <a href="https://fhaocs.github.io/" target="_blank">Prof. Fei Hao</a></p>
-          <p class="lang-en">A system that answers geography multiple-choice questions by combining a large language model with three-way concept analysis. It turns implicit textbook knowledge into explicit decision rules — an attempt to ground a black-box model in reasoning that a person can inspect.</p>
-          <p class="lang-zh">一个回答地理选择题的系统，把大语言模型与三支概念分析结合起来，将教材中隐含的知识转化为显式的决策规则——尝试让“黑箱”模型的推理过程变得可以被人检查。</p>
-          <p class="lang-de">Ein System, das Multiple-Choice-Fragen der Geographie beantwortet, indem es ein großes Sprachmodell mit der Drei-Wege-Begriffsanalyse verbindet. Es überführt implizites Lehrbuchwissen in explizite Entscheidungsregeln – ein Versuch, ein Blackbox-Modell auf Schlussfolgerungen zu stützen, die ein Mensch nachprüfen kann.</p>
+          <p class="lang-en">A system that answers geography multiple-choice questions by combining a large language model with three-way concept analysis. The model judges every option against the conditions that a correct answer must satisfy, and three-way concept analysis derives the answer from these judgements, so a person can inspect what each answer rests on.</p>
+          <p class="lang-zh">一个回答地理选择题的系统，把大语言模型与三支概念分析结合起来：模型判断每个选项是否满足正确答案应当具备的条件，三支概念分析再根据这些判断得出答案，因此每个答案都有据可查。</p>
+          <p class="lang-de">Ein System, das Multiple-Choice-Fragen der Geographie beantwortet, indem es ein großes Sprachmodell mit der Drei-Wege-Begriffsanalyse verbindet. Das Modell beurteilt jede Option anhand der Bedingungen, die eine richtige Antwort erfüllen muss, und die Drei-Wege-Begriffsanalyse leitet aus diesen Urteilen die Antwort ab. So kann ein Mensch nachprüfen, worauf jede Antwort beruht.</p>
           <figure class="flow">
             <ol class="flow-steps">
               <li class="flow-step">
                 <span class="flow-kicker"><span class="lang-en">Input</span><span class="lang-zh">输入</span><span class="lang-de">Eingabe</span></span>
-                <span class="flow-title"><span class="lang-en">Textbook knowledge + question</span><span class="lang-zh">教材知识 + 题目</span><span class="lang-de">Lehrbuchwissen + Frage</span></span>
+                <span class="flow-title"><span class="lang-en">Curriculum knowledge + question</span><span class="lang-zh">课标知识 + 题目</span><span class="lang-de">Lehrplanwissen + Frage</span></span>
               </li>
               <li class="flow-step">
                 <span class="flow-kicker"><span class="lang-en">Method</span><span class="lang-zh">方法</span><span class="lang-de">Methode</span></span>
@@ -2270,7 +2296,7 @@
               </li>
               <li class="flow-step">
                 <span class="flow-kicker"><span class="lang-en">Output</span><span class="lang-zh">输出</span><span class="lang-de">Ausgabe</span></span>
-                <span class="flow-title"><span class="lang-en">Explicit decision rules → answer</span><span class="lang-zh">显式决策规则 → 作答</span><span class="lang-de">Explizite Entscheidungsregeln → Antwort</span></span>
+                <span class="flow-title"><span class="lang-en">Three-valued judgements → answer</span><span class="lang-zh">三值判断 → 作答</span><span class="lang-de">Dreiwertige Urteile → Antwort</span></span>
               </li>
             </ol>
             <figcaption><span class="lang-en">Schematic overview of the approach.</span><span class="lang-zh">方法示意图。</span><span class="lang-de">Schematische Übersicht des Ansatzes.</span></figcaption>
@@ -2485,9 +2511,9 @@
         <span class="lang-de">© 2026 Tejing Wang</span>
       </p>
       <p>
-        <span class="lang-en">Last updated: <span class="js-updated-en">October 2026</span></span>
-        <span class="lang-zh">最后更新：<span class="js-updated-zh">2026 年 10 月</span></span>
-        <span class="lang-de">Zuletzt aktualisiert: <span class="js-updated-de">Oktober 2026</span></span>
+        <span class="lang-en">Last updated: <span class="js-updated-en">December 2026</span></span>
+        <span class="lang-zh">最后更新：<span class="js-updated-zh">2026 年 12 月</span></span>
+        <span class="lang-de">Zuletzt aktualisiert: <span class="js-updated-de">Dezember 2026</span></span>
       </p>
       <p id="privacyNote">
         <span class="lang-en">Only anonymous, city-level visit counts are collected — no IP addresses are recorded.</span>
