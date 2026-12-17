@@ -220,32 +220,6 @@ export const awards = [
 export const projects = [
   {
     title: {
-      en: "Automated Geography Question Answering with LLMs and Three-Way Concept Analysis",
-      zh: "融合大语言模型与三支概念分析的地理试题自动解答",
-      de: "Automatisierte Beantwortung von Geographiefragen mit LLMs und Drei-Wege-Begriffsanalyse"
-    },
-    tagline: {
-      en: "First-author research · Under review at <em>Applied Soft Computing</em> · Advisor: <a href=\"https://fhaocs.github.io/\" target=\"_blank\">Prof. Fei Hao</a>",
-      zh: "第一作者研究工作 · <em>Applied Soft Computing</em> 审稿中 · 导师：<a href=\"https://fhaocs.github.io/\" target=\"_blank\">郝飞教授</a>",
-      de: "Forschungsarbeit in Erstautorschaft · In Begutachtung bei <em>Applied Soft Computing</em> · Betreuung: <a href=\"https://fhaocs.github.io/\" target=\"_blank\">Prof. Fei Hao</a>"
-    },
-    description: {
-      en: "A system that answers geography multiple-choice questions by combining a large language model with three-way concept analysis. The model judges every option against the conditions that a correct answer must satisfy, and three-way concept analysis derives the answer from these judgements, so a person can inspect what each answer rests on.",
-      zh: "一个回答地理选择题的系统，把大语言模型与三支概念分析结合起来：模型判断每个选项是否满足正确答案应当具备的条件，三支概念分析再根据这些判断得出答案，因此每个答案都有据可查。",
-      de: "Ein System, das Multiple-Choice-Fragen der Geographie beantwortet, indem es ein großes Sprachmodell mit der Drei-Wege-Begriffsanalyse verbindet. Das Modell beurteilt jede Option anhand der Bedingungen, die eine richtige Antwort erfüllen muss, und die Drei-Wege-Begriffsanalyse leitet aus diesen Urteilen die Antwort ab. So kann ein Mensch nachprüfen, worauf jede Antwort beruht."
-    },
-    figure: {
-      type: "flow",
-      steps: [
-        { label: { en: "Input", zh: "输入", de: "Eingabe" }, title: { en: "Curriculum knowledge + question", zh: "课标知识 + 题目", de: "Lehrplanwissen + Frage" } },
-        { label: { en: "Method", zh: "方法", de: "Methode" }, title: { en: "LLM + three-way concept analysis", zh: "大语言模型 + 三支概念分析", de: "LLM + Drei-Wege-Begriffsanalyse" } },
-        { label: { en: "Output", zh: "输出", de: "Ausgabe" }, title: { en: "Three-valued judgements → answer", zh: "三值判断 → 作答", de: "Dreiwertige Urteile → Antwort" } }
-      ],
-      caption: { en: "Schematic overview of the approach.", zh: "方法示意图。", de: "Schematische Übersicht des Ansatzes." }
-    }
-  },
-  {
-    title: {
       en: "NextScience — AI Research Platform for Early-Career Scientists",
       zh: "NextScience —— 面向早期科研人员的 AI 研究平台",
       de: "NextScience – KI-Forschungsplattform für Nachwuchsforschende"
@@ -267,9 +241,9 @@ export const projects = [
       de: "Embodied Cell – Erkundung in einer frühen Phase"
     },
     tagline: {
-      en: "Research assistantship at Xidian University · Mar – Sep 2026 · Advisor: <a href=\"http://lvzhihan.com\" target=\"_blank\">Prof. Zhihan Lyu</a>",
-      zh: "西安电子科技大学科研助理 · 2026 年 3 月至 9 月 · 导师：<a href=\"http://lvzhihan.com\" target=\"_blank\">吕智涵教授</a>",
-      de: "Forschungshilfskraft an der Xidian University · März – Sept. 2026 · Betreuung: <a href=\"http://lvzhihan.com\" target=\"_blank\">Prof. Zhihan Lyu</a>"
+      en: "Research assistantship at Xidian University · Mar – Sep 2026",
+      zh: "西安电子科技大学科研助理 · 2026 年 3 月至 9 月",
+      de: "Forschungshilfskraft an der Xidian University · März – Sept. 2026"
     },
     description: {
       en: "An exploratory project on embodied, environment-reactive systems: an ESP32-based physical prototype (light, force and time-of-flight sensors driving RGBW LEDs), paired with a Unity digital-twin simulation of fungal hyphal networks and synthetic cells.",

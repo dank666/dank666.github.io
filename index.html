@@ -72,7 +72,9 @@
     ],
     "sameAs": [
       "https://github.com/dank666",
-      "https://orcid.org/0009-0004-8206-5867"
+      "https://orcid.org/0009-0004-8206-5867",
+      "https://www.linkedin.com/in/tejing-wang-3aa703341/",
+      "https://x.com/wtejing"
     ]
   }
   </script>
@@ -1419,7 +1421,8 @@
       color: var(--text);
       font-size: 0.82rem;
       line-height: 1.4;
-      white-space: nowrap;
+      width: max-content;
+      max-width: calc(100% - 8px);
       pointer-events: none;
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
     }
@@ -1910,6 +1913,10 @@
             <span class="sep" aria-hidden="true">·</span>
             <a href="https://orcid.org/0009-0004-8206-5867" target="_blank" rel="noopener"><svg class="hero-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg>ORCID</a>
             <span class="sep" aria-hidden="true">·</span>
+            <a href="https://www.linkedin.com/in/tejing-wang-3aa703341/" target="_blank" rel="noopener"><svg class="hero-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+            <span class="sep" aria-hidden="true">·</span>
+            <a href="https://x.com/wtejing" target="_blank" rel="noopener"><svg class="hero-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>Twitter</a>
+            <span class="sep" aria-hidden="true">·</span>
             <a href="CV.pdf" id="cvDownload" class="cv-link" target="_blank" rel="noopener" data-cv hidden>
               <span class="lang-en">Download CV</span>
               <span class="lang-zh">下载简历</span>
@@ -1967,31 +1974,30 @@
         <div class="card">
           <p class="lang-en">
             My research asks how symbolic, structured knowledge can make large language model systems
-            more interpretable and controllable. In my work on automated geography question answering,
-            a large language model judges every option against the conditions that a correct answer must
-            satisfy, and three-way concept analysis derives the answer from these judgements. The
-            knowledge comes from the model, the decision is made by a formal structure, and a person
-            can inspect the judgements behind each answer.
+            more interpretable and controllable. Large language models know a great deal, but it is
+            often hard to trace how they reach a conclusion. Symbolic methods such as formal concept
+            analysis reason transparently, but they cannot judge facts by themselves. I combine the
+            two: the model supplies the judgements, a formal structure draws the conclusion, and a
+            person can inspect what the conclusion rests on.
           </p>
           <p class="lang-zh">
-            我关心的问题是：结构化的符号知识如何能让大语言模型系统变得更可解释、更可控。在地理试题自动解答的研究中，大语言模型判断每个选项是否满足正确答案应当具备的条件，三支概念分析再根据这些判断得出答案。知识来自模型，结论由形式结构给出，每个答案背后的判断都可以被人检查。
+            我关心的问题是：结构化的符号知识如何能让大语言模型系统变得更可解释、更可控。大语言模型知识丰富，但它的结论往往难以追溯；形式概念分析这类符号方法推理透明，却不能自己判断事实。我的研究把两者结合起来：由模型给出判断，由形式结构得出结论，让人可以检查结论的依据。
           </p>
           <p class="lang-de">
-            Meine Forschung fragt, wie symbolisches, strukturiertes Wissen Systeme auf Basis großer Sprachmodelle interpretierbarer und kontrollierbarer machen kann. In meiner Arbeit zur automatisierten Beantwortung von Geographiefragen beurteilt ein großes Sprachmodell jede Option anhand der Bedingungen, die eine richtige Antwort erfüllen muss, und die Drei-Wege-Begriffsanalyse (Three-Way Concept Analysis) leitet aus diesen Urteilen die Antwort ab. Das Wissen kommt vom Modell, die Entscheidung trifft eine formale Struktur, und ein Mensch kann die Urteile hinter jeder Antwort nachprüfen.
+            Meine Forschung fragt, wie symbolisches, strukturiertes Wissen Systeme auf Basis großer Sprachmodelle interpretierbarer und kontrollierbarer machen kann. Große Sprachmodelle wissen viel, doch wie sie zu einem Schluss kommen, lässt sich oft kaum nachvollziehen. Symbolische Methoden wie die Formale Begriffsanalyse schließen transparent, können Sachverhalte aber nicht selbst beurteilen. Ich verbinde beides: Das Modell liefert die Urteile, eine formale Struktur zieht den Schluss, und ein Mensch kann nachprüfen, worauf dieser beruht.
           </p>
           <p class="lang-en">
-            Two later papers carry this question further. One is a survey of neuro-symbolic agentic AI.
-            It places 202 works on planning, memory, and verification in one framework, and finds that
-            the symbolic layer mostly relocates the risk of a wrong action rather than removing it. The
-            other studies how to fuse the judgements of several large language models. For a single
-            answer, voting is enough; for a set of answers, the rule that turns judgements into a
-            decision matters more than how the models are weighted.
+            This question runs through my work on geography question answering with three-way concept
+            analysis, on planning, memory, and verification in neuro-symbolic agents, and on fusing the
+            judgements of several large language models. Across these topics, I want to understand what
+            a symbolic structure can guarantee about a model, and under which conditions the guarantee
+            holds.
           </p>
           <p class="lang-zh">
-            之后的两篇论文沿着这个问题继续展开。一篇是神经符号智能体综述，把规划、记忆与验证三个方向的 202 项工作放进同一个框架，发现符号层大多只是转移了智能体采取错误行动的风险，而没有消除它。另一篇研究如何融合多个大语言模型的判断：答案只有一个时，投票就够了；答案是一个集合时，由判断得出结论的规则比各个模型的权重更重要。
+            这个问题贯穿了我的研究：基于三支概念分析的地理试题解答，神经符号智能体的规划、记忆与验证，以及多个大语言模型判断的融合。在这些方向上，我都想弄清符号结构究竟能为模型提供怎样的保证，以及这种保证在什么条件下成立。
           </p>
           <p class="lang-de">
-            Zwei spätere Artikel führen diese Frage weiter. Der eine ist ein Übersichtsartikel zu neurosymbolischer agentischer KI. Er ordnet 202 Arbeiten zu Planung, Gedächtnis und Verifikation in einen gemeinsamen Rahmen ein und zeigt, dass die symbolische Schicht das Risiko falscher Handlungen meist nur verlagert, statt es zu beseitigen. Der andere untersucht, wie sich die Urteile mehrerer großer Sprachmodelle zusammenführen lassen: Bei einer einzelnen Antwort genügt eine Abstimmung; besteht die Antwort aus einer Menge, ist die Entscheidungsregel wichtiger als die Gewichtung der Modelle.
+            Diese Frage zieht sich durch meine Arbeit: die Beantwortung von Geographiefragen mit der Drei-Wege-Begriffsanalyse (Three-Way Concept Analysis), Planung, Gedächtnis und Verifikation in neurosymbolischen Agenten sowie die Zusammenführung der Urteile mehrerer großer Sprachmodelle. Dabei möchte ich verstehen, was eine symbolische Struktur über ein Modell garantieren kann und unter welchen Bedingungen diese Garantie gilt.
           </p>
           <p class="lang-en">
             Going forward, I want to use formal concept structures to audit and repair what large
@@ -2000,14 +2006,25 @@
             reference against which a model’s answers can be checked, so that the gaps and
             contradictions in its conceptual knowledge can be located and then corrected, not just
             observed. This is the question I want to work on through my master’s and on into a Ph.D.
-            Alongside it, I keep a longer-term interest in graph-based concept cognition learning,
-            which uses graph structures to represent and reason over concepts.
           </p>
           <p class="lang-zh">
-            接下来，我希望用形式化的概念结构去审计和修正大语言模型的概念知识。概念格明确给出了一个概念包含哪些对象、由哪些属性定义，以及概念之间的层次关系——它可以作为一个精确的参照，用来检验模型的回答，从而定位模型概念知识中的缺失与矛盾，并进一步加以修正，而不只是指出问题。这是我希望在硕士阶段展开、并延续到博士阶段的问题。与此同时，我也长期关注图概念认知学习，即用图结构来表示和推理概念。
+            接下来，我希望用形式化的概念结构去审计和修正大语言模型的概念知识。概念格明确给出了一个概念包含哪些对象、由哪些属性定义，以及概念之间的层次关系——它可以作为一个精确的参照，用来检验模型的回答，从而定位模型概念知识中的缺失与矛盾，并进一步加以修正，而不只是指出问题。这是我希望在硕士阶段展开、并延续到博士阶段的问题。
           </p>
           <p class="lang-de">
-            Künftig möchte ich formale Begriffsstrukturen nutzen, um das begriffliche Wissen großer Sprachmodelle zu prüfen und zu korrigieren. Ein Begriffsverband legt genau fest, welche Gegenstände unter einen Begriff fallen, welche Merkmale ihn bestimmen und wie die Begriffe geordnet sind – eine präzise Referenz, an der sich die Antworten eines Modells messen lassen, sodass Lücken und Widersprüche in seinem Begriffswissen gefunden und anschließend behoben werden können, statt sie nur festzustellen. Dieser Frage möchte ich im Masterstudium und darüber hinaus in einer Promotion nachgehen. Daneben interessiere ich mich längerfristig für das graphbasierte kognitive Begriffslernen, das Begriffe mit Graphstrukturen darstellt und über sie schließt.
+            Künftig möchte ich formale Begriffsstrukturen nutzen, um das begriffliche Wissen großer Sprachmodelle zu prüfen und zu korrigieren. Ein Begriffsverband legt genau fest, welche Gegenstände unter einen Begriff fallen, welche Merkmale ihn bestimmen und wie die Begriffe geordnet sind – eine präzise Referenz, an der sich die Antworten eines Modells messen lassen, sodass Lücken und Widersprüche in seinem Begriffswissen gefunden und anschließend behoben werden können, statt sie nur festzustellen. Dieser Frage möchte ich im Masterstudium und darüber hinaus in einer Promotion nachgehen.
+          </p>
+          <p class="lang-en">
+            In the longer term, I hope to study large language models and agents through concept
+            lattices, neuro-symbolic methods, and logical reasoning, so that the reasoning of a model
+            follows explicit logic, and the decisions of an agent can be checked against formal
+            knowledge before it acts. I also keep an interest in graph-based concept cognition
+            learning, which uses graph structures to represent and reason over concepts.
+          </p>
+          <p class="lang-zh">
+            更长远地看，我希望借助概念格、神经符号方法与逻辑推理来研究大语言模型和智能体：让模型的推理遵循明确的逻辑，让智能体的决策在行动之前就能对照形式化知识得到检验。我也长期关注图概念认知学习，即用图结构来表示和推理概念。
+          </p>
+          <p class="lang-de">
+            Langfristig möchte ich große Sprachmodelle und Agenten mithilfe von Begriffsverbänden, neurosymbolischen Methoden und logischem Schließen untersuchen, damit das Schließen eines Modells einer expliziten Logik folgt und sich die Entscheidungen eines Agenten an formalem Wissen prüfen lassen, bevor er handelt. Daneben interessiere ich mich für das graphbasierte kognitive Begriffslernen, das Begriffe mit Graphstrukturen darstellt und über sie schließt.
           </p>
           <p class="lang-en">
             You can find the papers behind this work, organized by project with my own reading notes,
@@ -2275,34 +2292,6 @@
       <!-- BEGIN GENERATED: projects — edit data/content.mjs, then run "node tools/build.mjs" -->
       <div class="list">
         <div class="card">
-          <h3 class="lang-en">Automated Geography Question Answering with LLMs and Three-Way Concept Analysis</h3>
-          <h3 class="lang-zh">融合大语言模型与三支概念分析的地理试题自动解答</h3>
-          <h3 class="lang-de">Automatisierte Beantwortung von Geographiefragen mit LLMs und Drei-Wege-Begriffsanalyse</h3>
-          <p class="project-tagline lang-en">First-author research · Under review at <em>Applied Soft Computing</em> · Advisor: <a href="https://fhaocs.github.io/" target="_blank">Prof. Fei Hao</a></p>
-          <p class="project-tagline lang-zh">第一作者研究工作 · <em>Applied Soft Computing</em> 审稿中 · 导师：<a href="https://fhaocs.github.io/" target="_blank">郝飞教授</a></p>
-          <p class="project-tagline lang-de">Forschungsarbeit in Erstautorschaft · In Begutachtung bei <em>Applied Soft Computing</em> · Betreuung: <a href="https://fhaocs.github.io/" target="_blank">Prof. Fei Hao</a></p>
-          <p class="lang-en">A system that answers geography multiple-choice questions by combining a large language model with three-way concept analysis. The model judges every option against the conditions that a correct answer must satisfy, and three-way concept analysis derives the answer from these judgements, so a person can inspect what each answer rests on.</p>
-          <p class="lang-zh">一个回答地理选择题的系统，把大语言模型与三支概念分析结合起来：模型判断每个选项是否满足正确答案应当具备的条件，三支概念分析再根据这些判断得出答案，因此每个答案都有据可查。</p>
-          <p class="lang-de">Ein System, das Multiple-Choice-Fragen der Geographie beantwortet, indem es ein großes Sprachmodell mit der Drei-Wege-Begriffsanalyse verbindet. Das Modell beurteilt jede Option anhand der Bedingungen, die eine richtige Antwort erfüllen muss, und die Drei-Wege-Begriffsanalyse leitet aus diesen Urteilen die Antwort ab. So kann ein Mensch nachprüfen, worauf jede Antwort beruht.</p>
-          <figure class="flow">
-            <ol class="flow-steps">
-              <li class="flow-step">
-                <span class="flow-kicker"><span class="lang-en">Input</span><span class="lang-zh">输入</span><span class="lang-de">Eingabe</span></span>
-                <span class="flow-title"><span class="lang-en">Curriculum knowledge + question</span><span class="lang-zh">课标知识 + 题目</span><span class="lang-de">Lehrplanwissen + Frage</span></span>
-              </li>
-              <li class="flow-step">
-                <span class="flow-kicker"><span class="lang-en">Method</span><span class="lang-zh">方法</span><span class="lang-de">Methode</span></span>
-                <span class="flow-title"><span class="lang-en">LLM + three-way concept analysis</span><span class="lang-zh">大语言模型 + 三支概念分析</span><span class="lang-de">LLM + Drei-Wege-Begriffsanalyse</span></span>
-              </li>
-              <li class="flow-step">
-                <span class="flow-kicker"><span class="lang-en">Output</span><span class="lang-zh">输出</span><span class="lang-de">Ausgabe</span></span>
-                <span class="flow-title"><span class="lang-en">Three-valued judgements → answer</span><span class="lang-zh">三值判断 → 作答</span><span class="lang-de">Dreiwertige Urteile → Antwort</span></span>
-              </li>
-            </ol>
-            <figcaption><span class="lang-en">Schematic overview of the approach.</span><span class="lang-zh">方法示意图。</span><span class="lang-de">Schematische Übersicht des Ansatzes.</span></figcaption>
-          </figure>
-        </div>
-        <div class="card">
           <h3 class="lang-en">NextScience — AI Research Platform for Early-Career Scientists</h3>
           <h3 class="lang-zh">NextScience —— 面向早期科研人员的 AI 研究平台</h3>
           <h3 class="lang-de">NextScience – KI-Forschungsplattform für Nachwuchsforschende</h3>
@@ -2318,9 +2307,9 @@
           <h3 class="lang-en">Embodied Cell — Early-Stage Exploration</h3>
           <h3 class="lang-zh">具身细胞——早期探索</h3>
           <h3 class="lang-de">Embodied Cell – Erkundung in einer frühen Phase</h3>
-          <p class="project-tagline lang-en">Research assistantship at Xidian University · Mar – Sep 2026 · Advisor: <a href="http://lvzhihan.com" target="_blank">Prof. Zhihan Lyu</a></p>
-          <p class="project-tagline lang-zh">西安电子科技大学科研助理 · 2026 年 3 月至 9 月 · 导师：<a href="http://lvzhihan.com" target="_blank">吕智涵教授</a></p>
-          <p class="project-tagline lang-de">Forschungshilfskraft an der Xidian University · März – Sept. 2026 · Betreuung: <a href="http://lvzhihan.com" target="_blank">Prof. Zhihan Lyu</a></p>
+          <p class="project-tagline lang-en">Research assistantship at Xidian University · Mar – Sep 2026</p>
+          <p class="project-tagline lang-zh">西安电子科技大学科研助理 · 2026 年 3 月至 9 月</p>
+          <p class="project-tagline lang-de">Forschungshilfskraft an der Xidian University · März – Sept. 2026</p>
           <p class="lang-en">An exploratory project on embodied, environment-reactive systems: an ESP32-based physical prototype (light, force and time-of-flight sensors driving RGBW LEDs), paired with a Unity digital-twin simulation of fungal hyphal networks and synthetic cells.</p>
           <p class="lang-zh">一个关于具身、能对环境作出反应的系统的探索性项目：基于 ESP32 的实体原型（光敏、压力和飞行时间传感器驱动 RGBW LED 灯带），配合用 Unity 搭建的数字孪生仿真（模拟真菌菌丝网络与合成细胞）。</p>
           <p class="lang-de">Ein exploratives Projekt zu verkörperten, umgebungsreaktiven Systemen: ein ESP32-Prototyp (Licht-, Kraft- und Time-of-Flight-Sensoren steuern RGBW-LEDs) und ein digitaler Zwilling in Unity, der Pilzhyphen-Netzwerke und synthetische Zellen simuliert.</p>
@@ -2476,6 +2465,14 @@
         <div class="contact-item">
           <div class="contact-label">ORCID</div>
           <div class="contact-value"><a href="https://orcid.org/0009-0004-8206-5867" target="_blank" rel="noopener">orcid.org/0009-0004-8206-5867</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">LinkedIn</div>
+          <div class="contact-value"><a href="https://www.linkedin.com/in/tejing-wang-3aa703341/" target="_blank" rel="noopener">linkedin.com/in/tejing-wang-3aa703341</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">Twitter</div>
+          <div class="contact-value"><a href="https://x.com/wtejing" target="_blank" rel="noopener">x.com/wtejing</a></div>
         </div>
       </div>
     </section>

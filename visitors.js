@@ -107,11 +107,87 @@
 
   function tipText(p) {
     var country = countryName(p.country);
-    var place = p.city ? p.city + ', ' + country : country;
+    var city = p.city;
+    var more = p.places - 1;
+    if (city && more > 0) {
+      city += currentLang() === 'zh' ? ' 等 ' + p.places + ' 处' : currentLang() === 'de' ? ' + ' + more + ' in der Nähe' : ' + ' + more + ' nearby';
+    }
+    var place = city ? city + ', ' + country : country;
     var n = p.count.toLocaleString();
     if (currentLang() === 'zh') return place + ' · ' + n + ' 次访问';
     if (currentLang() === 'de') return place + ' · ' + n + (p.count === 1 ? ' Besuch' : ' Besuche');
     return place + ' · ' + n + (p.count === 1 ? ' visit' : ' visits');
+  }
+
+  // One dot per city area. The geolocation splits a big city into districts a
+  // few kilometres apart (Kwai Chung, Hong Kong, Sha Tin), which would all land
+  // on the same spot of the map. Busiest first, each place joins the first one
+  // of its country within MERGE_KM and adds its count to it.
+  var MERGE_KM = 40;
+
+  function distanceKm(a, b) {
+    var rad = Math.PI / 180;
+    var h = Math.pow(Math.sin((b.lat - a.lat) * rad / 2), 2) +
+      Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.pow(Math.sin((b.lon - a.lon) * rad / 2), 2);
+    return 12742 * Math.asin(Math.min(1, Math.sqrt(h)));
+  }
+
+  function mergeNearby(points) {
+    var merged = [];
+    points.slice().sort(function (a, b) { return b.count - a.count; }).forEach(function (p) {
+      var home = merged.filter(function (m) { return m.country === p.country && distanceKm(m, p) <= MERGE_KM; })[0];
+      if (home) {
+        home.count += p.count;
+        home.places += 1;
+      } else {
+        merged.push(Object.assign({ places: 1 }, p));
+      }
+    });
+    return merged;
+  }
+
+  // Keep the dots from covering each other: overlapping ones are nudged apart
+  // until they only just clear each other (the smaller one moves more), never
+  // further than maxShift from their true place. Where that isn't enough, the
+  // dots that still touch are drawn smaller.
+  function separate(dots, gap, maxShift) {
+    function eachOverlap(fn) {
+      var sorted = dots.slice().sort(function (a, b) { return a.x - b.x; });
+      var widest = dots.reduce(function (m, d) { return Math.max(m, d.r); }, 0);
+      var found = false;
+      for (var i = 0; i < sorted.length; i++) {
+        for (var j = i + 1; j < sorted.length; j++) {
+          var a = sorted[i], b = sorted[j];
+          if (b.x - a.x > a.r + widest + gap + maxShift) break;
+          var dx = b.x - a.x, dy = b.y - a.y;
+          var d = Math.sqrt(dx * dx + dy * dy);
+          var need = a.r + b.r + gap;
+          if (d < need - 0.05) { found = true; fn(a, b, dx, dy, d, need); }
+        }
+      }
+      return found;
+    }
+    function move(dot, dx, dy) {
+      var x = dot.x + dx - dot.x0, y = dot.y + dy - dot.y0;
+      var k = Math.min(1, maxShift / (Math.sqrt(x * x + y * y) || 1));
+      dot.x = dot.x0 + x * k;
+      dot.y = dot.y0 + y * k;
+    }
+    for (var n = 0; n < 80; n++) {
+      var any = eachOverlap(function (a, b, dx, dy, d, need) {
+        var ux = d > 0.01 ? dx / d : 1, uy = d > 0.01 ? dy / d : 0;
+        var push = need - d, share = b.r / (a.r + b.r);
+        move(a, -ux * push * share, -uy * push * share);
+        move(b, ux * push * (1 - share), uy * push * (1 - share));
+      });
+      if (!any) return;
+    }
+    eachOverlap(function (a, b, dx, dy, d) {
+      var k = Math.max(d - gap, 0) / (a.r + b.r);
+      if (k >= 1) return;
+      a.r = Math.max(a.r * k, 1.2);
+      b.r = Math.max(b.r * k, 1.2);
+    });
   }
 
   function render() {
@@ -147,11 +223,13 @@
 
     // Radius and opacity both scale with sqrt(count), so one busy city can't
     // swamp the rest. The floor on the denominator keeps a handful of visits
-    // from producing one huge dot.
-    var points = state.stats.points;
+    // from producing one huge dot. The radii follow the width of the map, so a
+    // dot covers the same area of the world on a phone as on a desktop.
+    var points = mergeNearby(state.stats.points);
     var maxCount = points.reduce(function (m, p) { return Math.max(m, p.count); }, 0);
     var denom = Math.max(maxCount, 20);
-    var R_MIN = 3, R_MAX = 16;
+    var R_MIN = Math.min(Math.max(w * 0.004, 2), 3);
+    var R_MAX = Math.min(Math.max(w * 0.013, 5), 10);
 
     var tip = document.createElement('div');
     tip.className = 'visitor-tip';
@@ -176,23 +254,28 @@
       tip.style.top = Math.max(cy - top - r - tip.offsetHeight - 6, 4) + 'px';
     }
 
-    // Draw big dots first so small ones stay visible on top.
-    points.slice().sort(function (a, c) { return c.count - a.count; }).forEach(function (p) {
+    var dots = [];
+    points.forEach(function (p) {
       var xy = projection([p.lon, p.lat]);
       if (!xy) return;
-      var t = Math.sqrt(p.count / denom);
-      var r = R_MIN + (R_MAX - R_MIN) * Math.min(t, 1);
+      var t = Math.min(Math.sqrt(p.count / denom), 1);
+      dots.push({ p: p, t: t, r: R_MIN + (R_MAX - R_MIN) * t, x: xy[0], y: xy[1], x0: xy[0], y0: xy[1] });
+    });
+    separate(dots, 1.5, w * 0.008);
+
+    // Busiest first, which is also the order the keyboard goes through them.
+    dots.forEach(function (d) {
       var dot = svgEl('circle', {
-        cx: xy[0].toFixed(1),
-        cy: xy[1].toFixed(1),
-        r: r.toFixed(1),
-        'fill-opacity': (0.35 + 0.65 * Math.min(t, 1)).toFixed(2),
+        cx: d.x.toFixed(1),
+        cy: d.y.toFixed(1),
+        r: d.r.toFixed(1),
+        'fill-opacity': (0.35 + 0.65 * d.t).toFixed(2),
         'class': 'visitor-dot',
         tabindex: '0',
         role: 'img',
-        'aria-label': tipText(p)
+        'aria-label': tipText(d.p)
       });
-      function show() { showTip(dot, p, xy[0], xy[1], r); }
+      function show() { showTip(dot, d.p, d.x, d.y, d.r); }
       dot.addEventListener('mouseenter', show);
       dot.addEventListener('mouseleave', hideTip);
       dot.addEventListener('focus', show);
