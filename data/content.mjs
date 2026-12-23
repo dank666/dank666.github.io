@@ -31,28 +31,25 @@ export const news = [
       de: "Zulassung zum forschungsorientierten Masterstudiengang an der Shaanxi Normal University (Beginn: Sept. 2027), betreut von Prof. Fei Hao."
     }
   },
-  {
-    date: "2026-09",
-    text: {
-      en: "Released an interactive <a href=\"lattice.html\">concept lattice demo</a>: enter a formal context and see its classical and three-way concept lattices drawn live.",
-      zh: "上线交互式<a href=\"lattice.html\">概念格演示</a>：输入一个形式背景，即可实时画出它的经典概念格与三支概念格。",
-      de: "Eine interaktive <a href=\"lattice.html\">Begriffsverband-Demo</a> ist online: Einen formalen Kontext eingeben und seinen klassischen sowie seinen Drei-Wege-Begriffsverband live zeichnen lassen."
-    }
-  },
 ];
 
 // ---- Publications -------------------------------------------------------
-// One card per paper. `status` is one of:
+// One tile per paper on the home page, three to a row, in this order. A click
+// on the tile opens the paper's sheet (a window over the page). `status` is one
+// of these, shown in the tile's top right corner:
 //   'in-preparation' | 'under-review' | 'preprint' | 'published'
-// Papers that are 'in-preparation' are not part of the main list: the build
-// puts them below it, under their own small heading "Manuscripts in
-// Preparation" (wherever they sit in this array).
+// `id` names the paper in the address of its sheet (#paper-<id>): lowercase
+// letters, digits and "-". Keep it once the paper is on the site, so links to
+// it keep working.
 // `authors` (optional) lists everyone in the order of the paper, written as in
 // the paper (the same on every language page). AUTHOR_SELF is shown in bold.
-// `meta` (optional) is the short line next to the status, usually the venue.
-// Wrap the journal or conference name in <em>…</em> (see the top of this file).
+// `meta` (optional) is the venue, shown at the top of the tile in small
+// capitals. Wrap the journal or conference name in <em>…</em> all the same.
+// `summary` (optional) is the paragraph in the sheet. `project` (optional)
+// shows there, in its place, the description and figure of the entry in
+// `projects` with that `id`.
 //
-// `links` holds the buttons under each card. Fill them in once the paper is out:
+// `links` holds the buttons on the tile and in the sheet. Fill them in once the paper is out:
 //   pdf, arxiv, code   a URL
 //   data               a URL of the released data (a dataset record, a repository)
 //   bibtex             the BibTeX entry itself (the button copies it to the clipboard)
@@ -63,6 +60,7 @@ export const AUTHOR_SELF = "Tejing Wang";
 
 export const publications = [
   {
+    id: "survey",
     status: "under-review",
     title: {
       en: "Neuro-Symbolic Agentic AI: A Survey on Planning, Memory, and Verification",
@@ -75,9 +73,15 @@ export const publications = [
       zh: "<em>ACM Computing Surveys</em>",
       de: "<em>ACM Computing Surveys</em>"
     },
+    summary: {
+      en: "How symbolic methods support planning, memory and verification in agents built on large language models, and what each approach can guarantee.",
+      zh: "符号方法如何支撑基于大语言模型的智能体的规划、记忆与验证，以及各类方法能提供怎样的保证。",
+      de: "Wie symbolische Methoden Planung, Gedächtnis und Verifikation in Agenten auf Basis großer Sprachmodelle stützen – und was die einzelnen Ansätze garantieren können."
+    },
     links: { data: "https://github.com/dank666/NeSy-Database" }
   },
   {
+    id: "voting",
     status: "under-review",
     title: {
       en: "When Is Voting Enough? Fusing the Judgements of Large Language Models on Single and Set-Valued Answers",
@@ -90,9 +94,15 @@ export const publications = [
       zh: "<em>Information Sciences</em>",
       de: "<em>Information Sciences</em>"
     },
+    summary: {
+      en: "The judgements of several large language models, read as a three-valued formal context: when a vote is enough to fuse them, and what to do when it is not.",
+      zh: "把多个大语言模型的判断看作一个三值形式背景：什么时候投票就足以融合它们，不够时又该怎么办。",
+      de: "Die Urteile mehrerer großer Sprachmodelle als dreiwertiger formaler Kontext: wann eine Abstimmung genügt, um sie zusammenzuführen, und was zu tun ist, wenn nicht."
+    },
     links: { data: "https://doi.org/10.5281/zenodo.23759875" }
   },
   {
+    id: "geography",
     status: "under-review",
     title: {
       en: "Leveraging Large Language Model and Three-Way Concept Analysis for Automated Geography Multiple-Choice Question Answering",
@@ -105,6 +115,7 @@ export const publications = [
       zh: "<em>Applied Soft Computing</em>",
       de: "<em>Applied Soft Computing</em>"
     },
+    project: "geo-qa",
     links: { code: "https://github.com/dank666/GeoMCQ-3WCA" }
   },
 ];
@@ -182,6 +193,8 @@ export const awards = [
 
 // ---- Projects ---------------------------------------------------------------
 // Each project card can have:
+//   id         a name a paper can refer to (its `project`), to show this
+//              project's description and figure in the paper's sheet
 //   tagline    a short line under the title (role, status, advisor)
 //   figure     a small schematic: { type: 'flow', steps: [{ label, title }], caption }
 //                             or   { type: 'scope', title, items: [...], caption }
@@ -190,6 +203,7 @@ export const awards = [
 //   gallery    screenshots: [{ src, alt, width, height }]
 export const projects = [
   {
+    id: "geo-qa",
     title: {
       en: "Geography Question Answering with LLMs and Three-Way Concept Analysis",
       zh: "基于大语言模型与三支概念分析的地理试题自动解答系统",

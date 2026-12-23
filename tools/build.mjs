@@ -100,10 +100,10 @@ function renderNews() {
   return html;
 }
 
-// ---- Publications --------------------------------------------------------------
+// ---- Papers: a tile each on the page, and a sheet each with the details --------------
 const STATUS = {
-  'in-preparation': { en: 'In Preparation', zh: '撰写中', de: 'In Vorbereitung' },
-  'under-review': { en: 'Under Review', zh: '审稿中', de: 'In Begutachtung' },
+  'in-preparation': { en: 'In preparation', zh: '撰写中', de: 'In Vorbereitung' },
+  'under-review': { en: 'Under review', zh: '审稿中', de: 'In Begutachtung' },
   preprint: { en: 'Preprint', zh: '预印本', de: 'Preprint' },
   published: { en: 'Published', zh: '已发表', de: 'Veröffentlicht' }
 };
@@ -131,53 +131,94 @@ function renderLinks(links = {}) {
     return `<a class="pub-btn" href="${attr(value)}" target="_blank" rel="noopener">${label}</a>`;
   }).filter(Boolean);
   if (!buttons.length) return '';
-  return `<div class="pub-links" role="group" aria-label="Paper links / 论文链接">\n${indent(buttons.join('\n'), 2)}\n</div>`;
+  return `<div class="paper-links" role="group" aria-label="Paper links / 论文链接">\n${indent(buttons.join('\n'), 2)}\n</div>`;
 }
-
-// Papers still being written are kept apart from the main list, under their own
-// small heading. That heading already says what their status is, so their cards
-// carry no status label.
-const IN_PREPARATION = 'in-preparation';
-const MANUSCRIPTS = { en: 'Manuscripts in Preparation', zh: '撰写中的稿件', de: 'Manuskripte in Vorbereitung' };
 
 // Names are written as in the paper, so the line is the same in every language.
-function renderAuthors(authors, i) {
+function authorNames(authors, where) {
   if (!Array.isArray(authors) || !authors.length || !authors.every((a) => typeof a === 'string' && a.trim())) {
-    throw new Error(`publications[${i}].authors: expected a list of names, e.g. ["Tejing Wang", "Fei Hao"]`);
+    throw new Error(`${where}.authors: expected a list of names, e.g. ["Tejing Wang", "Fei Hao"]`);
   }
-  const names = authors.map((a) => (a.trim() === data.AUTHOR_SELF ? `<strong>${attr(a.trim())}</strong>` : attr(a.trim())));
-  return `<div class="publication-authors">${names.join(', ')}</div>`;
+  return authors.map((a) => (a.trim() === data.AUTHOR_SELF ? `<strong>${attr(a.trim())}</strong>` : attr(a.trim()))).join(', ');
 }
 
-function renderPublications() {
-  const card = (p, i) => {
-    need(p.title, `publications[${i}].title`);
-    const status = STATUS[p.status];
-    if (!status) throw new Error(`publications[${i}].status: expected one of ${Object.keys(STATUS).join(', ')}, got ${JSON.stringify(p.status)}`);
-    const row = p.status === IN_PREPARATION ? [] : [`<span class="status-pill status-${p.status}">${spans(status)}</span>`];
-    if (p.meta) row.push(pair('span', 'publication-meta', need(p.meta, `publications[${i}].meta`)));
-    // The buttons sit at the right end of the status row, not on a row of their own.
-    const links = renderLinks(p.links);
-    if (links) row.push(links);
-    return [
-      '<div class="publication-item pub-card">',
-      indent(pair('div', 'publication-title', p.title), 2),
-      p.authors && `  ${renderAuthors(p.authors, i)}`,
-      row.length && `  <div class="pub-status-row">\n${indent(row.join('\n'), 4)}\n  </div>`,
-      '</div>'
-    ].filter(Boolean).join('\n');
-  };
-  const cards = data.publications.map((p, i) => ({ html: card(p, i), drafting: p.status === IN_PREPARATION }));
-  const group = (drafting) => cards.filter((c) => c.drafting === drafting).map((c) => c.html);
-  const out = group(false);
-  const drafts = group(true);
+// The venue without its <em>: on a tile it is set in small capitals. One text
+// when it reads the same in every language.
+function venue(meta) {
+  const plain = (s) => s.replace(/<[^>]+>/g, '');
+  const v = { en: plain(meta.en), zh: plain(meta.zh), de: plain(text(meta, 'de')) };
+  return v.en === v.zh && v.en === v.de ? v.en : spans(v);
+}
 
-  const bibStatus = '  <span class="sr-only" id="bibStatus" role="status" aria-live="polite"></span>';
-  let html = `<div class="list">\n${out.length ? indent(out.join('\n'), 2) + '\n' : ''}${bibStatus}\n</div>`;
-  if (drafts.length) {
-    html += `\n<h3 class="pub-subhead">${spans(MANUSCRIPTS)}</h3>\n<div class="list">\n${indent(drafts.join('\n'), 2)}\n</div>`;
-  }
-  return html;
+const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+
+// In a title, a compound such as "Three-Way" moves to the next line whole
+// instead of breaking after its hyphen.
+function keepCompounds(value) {
+  const wrap = (s) => s.split(/(<[^>]+>)/).map((part) => (part.startsWith('<') ? part
+    : part.replace(/[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)+/gu, '<span class="nobr">$&</span>'))).join('');
+  const out = { en: wrap(value.en), zh: wrap(value.zh) };
+  if (hasDe(value)) out.de = wrap(value.de);
+  return out;
+}
+
+function papers() {
+  const seen = new Set();
+  return data.publications.map((p, i) => {
+    const where = `publications[${i}]`;
+    if (!SLUG.test(p.id || '')) throw new Error(`${where}.id: expected a short name such as "geography" (lowercase letters, digits and "-"), got ${JSON.stringify(p.id)}`);
+    if (seen.has(p.id)) throw new Error(`${where}.id: "${p.id}" is already used by another paper`);
+    seen.add(p.id);
+    need(p.title, `${where}.title`);
+    if (!STATUS[p.status]) throw new Error(`${where}.status: expected one of ${Object.keys(STATUS).join(', ')}, got ${JSON.stringify(p.status)}`);
+    if (p.meta) need(p.meta, `${where}.meta`);
+    if (p.summary) need(p.summary, `${where}.summary`);
+    const project = p.project ? data.projects.findIndex((x) => x.id === p.project) : -1;
+    if (p.project && project < 0) throw new Error(`${where}.project: no entry in projects has the id ${JSON.stringify(p.project)}`);
+    return { p, where, authors: p.authors ? authorNames(p.authors, where) : '', project };
+  });
+}
+
+// The tile: venue and status, the title (its link opens the sheet), the
+// authors and the buttons.
+function renderPaperTiles() {
+  return papers().map(({ p, authors }) => {
+    const status = spans(STATUS[p.status]);
+    const head = p.meta ? `<p class="tile-label">${venue(p.meta)}</p>\n<span class="paper-status">${status}</span>` : `<p class="tile-label">${status}</p>`;
+    const byline = [authors && `<p class="paper-authors">${authors}</p>`, renderLinks(p.links)].filter(Boolean).join('\n');
+    return [
+      '<article class="tile tile-paper is-link">',
+      `  <div class="paper-head">\n${indent(head, 4)}\n  </div>`,
+      `  <h2 class="paper-title"><a class="tile-link" href="#paper-${p.id}">${spans(keepCompounds(p.title))}</a></h2>`,
+      byline && `  <div class="paper-byline">\n${indent(byline, 4)}\n  </div>`,
+      '</article>'
+    ].filter(Boolean).join('\n');
+  }).join('\n');
+}
+
+const CLOSE = '<button class="sheet-close" type="button" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';
+
+// The sheet: the same facts, then the summary or the project's write-up.
+function renderPaperSheets() {
+  return papers().map(({ p, authors, project }) => {
+    const label = [p.meta && venue(p.meta), spans(STATUS[p.status])].filter(Boolean).join(' · ');
+    const body = [
+      `<p class="tile-label">${label}</p>`,
+      pair('h2', 'sheet-title', keepCompounds(p.title)),
+      authors && `<p class="paper-authors">${authors}</p>`,
+      p.summary && pair('p', 'sheet-text', p.summary),
+      project >= 0 && `<div class="sheet-card card">\n${indent(renderProjectBody(data.projects[project], `projects[${project}]`), 2)}\n</div>`,
+      renderLinks(p.links)
+    ].filter(Boolean).join('\n');
+    return [
+      `<dialog class="sheet" id="sheet-paper-${p.id}" aria-label="${attr(p.title.en.replace(/<[^>]+>/g, ''))}">`,
+      `  ${CLOSE}`,
+      '  <div class="sheet-scroll">',
+      `    <div class="sheet-paper" id="paper-${p.id}">\n${indent(body, 6)}\n    </div>`,
+      '  </div>',
+      '</dialog>'
+    ].join('\n');
+  }).join('\n');
 }
 
 // ---- Awards ----------------------------------------------------------------------
@@ -231,28 +272,47 @@ function renderFigure(fig, where) {
   throw new Error(`${where}.type: expected 'flow', 'scope' or 'image', got ${JSON.stringify(fig.type)}`);
 }
 
+function renderProjectLinks(links, where) {
+  const anchors = links.map((l, k) => `<a href="${attr(l.href)}">${spans(need(l.label, `${where}.links[${k}].label`))}</a>`).join('\n');
+  return `<p class="project-links">\n${indent(anchors, 2)}\n</p>`;
+}
+
+function renderGallery(gallery) {
+  const imgs = gallery
+    .map((g) => {
+      const size = g.width && g.height ? ` width="${g.width}" height="${g.height}"` : '';
+      return `<img src="${attr(g.src)}" alt="${attr(g.alt)}"${size} loading="lazy" decoding="async">`;
+    })
+    .join('\n');
+  return `<div class="project-gallery">\n${indent(imgs, 2)}\n</div>`;
+}
+
+// What a paper's sheet shows of its project: the description, the figure and
+// the screenshots (not the title, tagline or links, which the paper has).
+function renderProjectBody(p, where) {
+  const parts = [pair('p', '', need(p.description, `${where}.description`))];
+  if (p.figure) parts.push(renderFigure(p.figure, `${where}.figure`));
+  if (p.gallery && p.gallery.length) parts.push(renderGallery(p.gallery));
+  return parts.join('\n');
+}
+
 function renderProjects() {
+  const ids = new Set();
   const cards = data.projects.map((p, i) => {
     const where = `projects[${i}]`;
     need(p.title, `${where}.title`);
     need(p.description, `${where}.description`);
+    if (p.id !== undefined) {
+      if (!SLUG.test(p.id)) throw new Error(`${where}.id: expected a short name such as "geo-qa" (lowercase letters, digits and "-"), got ${JSON.stringify(p.id)}`);
+      if (ids.has(p.id)) throw new Error(`${where}.id: "${p.id}" is already used by another project`);
+      ids.add(p.id);
+    }
     const parts = ['<div class="card">', indent(pair('h3', '', p.title), 2)];
     if (p.tagline) parts.push(indent(pair('p', 'project-tagline', need(p.tagline, `${where}.tagline`)), 2));
     parts.push(indent(pair('p', '', p.description), 2));
     if (p.figure) parts.push(indent(renderFigure(p.figure, `${where}.figure`), 2));
-    if (p.links && p.links.length) {
-      const anchors = p.links.map((l, k) => `<a href="${attr(l.href)}">${spans(need(l.label, `${where}.links[${k}].label`))}</a>`).join('\n');
-      parts.push(`  <p class="project-links">\n${indent(anchors, 4)}\n  </p>`);
-    }
-    if (p.gallery && p.gallery.length) {
-      const imgs = p.gallery
-        .map((g) => {
-          const size = g.width && g.height ? ` width="${g.width}" height="${g.height}"` : '';
-          return `<img src="${attr(g.src)}" alt="${attr(g.alt)}"${size} loading="lazy" decoding="async">`;
-        })
-        .join('\n');
-      parts.push(`  <div class="project-gallery">\n${indent(imgs, 4)}\n  </div>`);
-    }
+    if (p.links && p.links.length) parts.push(indent(renderProjectLinks(p.links, where), 2));
+    if (p.gallery && p.gallery.length) parts.push(indent(renderGallery(p.gallery), 2));
     parts.push('</div>');
     return parts.join('\n');
   });
@@ -262,7 +322,8 @@ function renderProjects() {
 // ---- Splice into index.html ------------------------------------------------------------
 const blocks = {
   news: renderNews,
-  publications: renderPublications,
+  papers: renderPaperTiles,
+  'paper-sheets': renderPaperSheets,
   awards: renderAwards,
   projects: renderProjects
 };
@@ -271,13 +332,14 @@ function main() {
   const before = readFileSync(INDEX, 'utf8');
   let after = before;
   for (const [name, render] of Object.entries(blocks)) {
-    const re = new RegExp(`(<!-- BEGIN GENERATED: ${name}\\b[^>]*-->)[\\s\\S]*?(\\n[ \\t]*<!-- END GENERATED: ${name} -->)`);
+    // The block is indented like its BEGIN comment.
+    const re = new RegExp(`^([ \\t]*)(<!-- BEGIN GENERATED: ${name}\\b[^>]*-->)[\\s\\S]*?(\\n[ \\t]*<!-- END GENERATED: ${name} -->)`, 'm');
     if (!re.test(after)) throw new Error(`index.html has no "GENERATED: ${name}" block`);
-    after = after.replace(re, (_, open, close) => `${open}\n${indent(render(), 6)}${close}`);
+    after = after.replace(re, (_, pad, open, close) => `${pad}${open}\n${indent(render(), pad.length)}${close}`);
   }
 
   if (missingDe.length) {
-    console.warn(`No German text yet (the German page shows the English there): ${missingDe.join(', ')}`);
+    console.warn(`No German text yet (the German page shows the English there): ${[...new Set(missingDe)].join(', ')}`);
   }
 
   // The footer's "Last updated" text is a fallback for visitors whose browser can't

@@ -1985,9 +1985,875 @@
       font-size: 0.86rem;
     }
   </style>
+  <style>
+    /* ===== Bento homepage (preview) =====================================
+       Tiles instead of one long column: who (with the contacts) beside
+       research and the demo, then the three papers, then News and the
+       visitor map as wide tiles. Details open in a sheet (a modal dialog),
+       one section at a time. */
+    .bento-page {
+      --bento-width: 1200px;
+      --gap: 14px;
+      --tile: #ffffff;
+      --tile-line: rgba(27, 26, 24, 0.075);
+      --tile-radius: 18px;
+      --tile-pad: 24px;
+      /* The profile tile: its padding, the portrait and the gap after it.
+         The wide tiles below start their content on the same line as the
+         profile's text. */
+      --intro-pad: 32px;
+      --avatar: 160px;
+      --intro-gap: 32px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .bento-page {
+        --tile: #1b1e23;
+        --tile-line: rgba(255, 255, 255, 0.06);
+      }
+    }
+
+    :root[data-theme="dark"] .bento-page {
+      --tile: #1b1e23;
+      --tile-line: rgba(255, 255, 255, 0.06);
+    }
+
+    /* ---- Header: name on the left, languages and theme on the right, on
+       the same edges as the grid. No bar: the tiles carry the page. */
+    .bento-page .navbar {
+      position: static;
+      border-bottom: 0;
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    .bento-page .nav-inner {
+      display: flex;
+      width: min(var(--bento-width), calc(100% - 48px));
+      padding: 16px 0 10px;
+    }
+
+    .bento-page .nav-right {
+      margin-top: 0;
+    }
+
+    .bento-page .lang-switch {
+      border-left: 0;
+    }
+
+    .bento-wrap {
+      width: min(var(--bento-width), calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    /* ---- The grid: twelve columns ---------------------------------------- */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-areas:
+        "intro intro intro intro intro intro intro research research research research research"
+        "intro intro intro intro intro intro intro demo     demo     demo     demo     demo"
+        "papers papers papers papers papers papers papers papers papers papers papers papers"
+        "news  news  news  news  news  news  news  news     news     news     news     news";
+      gap: var(--gap);
+    }
+
+    .tile-intro { grid-area: intro; }
+    .tile-research { grid-area: research; }
+    .tile-demo { grid-area: demo; }
+    .tile-news { grid-area: news; }
+
+    /* The papers, three to a row (more papers start a new row). */
+    .papers {
+      grid-area: papers;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--gap);
+    }
+
+    .tile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      margin: 0;
+      padding: var(--tile-pad);
+      background: var(--tile);
+      border: 1px solid var(--tile-line);
+      border-radius: var(--tile-radius);
+    }
+
+    .tile-label {
+      margin: 0 0 12px;
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    [data-lang="zh"] .tile-label {
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+    }
+
+    /* The last line of a tile: its way in. */
+    .tile-foot {
+      margin: auto 0 0;
+      padding-top: 16px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .tile-arrow {
+      display: inline-block;
+      margin-left: 0.35em;
+      transition: transform 0.2s ease;
+    }
+
+    /* A tile that opens something: its main link covers the whole tile;
+       the other links in it stay on top and keep working. */
+    .tile-link {
+      color: inherit;
+    }
+
+    .tile-link:hover {
+      text-decoration: none;
+    }
+
+    .tile-link::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      border-radius: inherit;
+    }
+
+    .tile-link:focus-visible {
+      outline: none;
+    }
+
+    .tile-link:focus-visible::after {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .tile.is-link :is(a, button):not(.tile-link) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .tile.is-link {
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tile.is-link:hover {
+      border-color: color-mix(in srgb, var(--accent) 28%, var(--tile-line));
+      box-shadow: 0 10px 30px -12px rgba(27, 26, 24, 0.14);
+    }
+
+    .tile.is-link:hover .tile-arrow {
+      transform: translateX(3px);
+    }
+
+    /* ---- Who: the hero inside a tile ------------------------------------- */
+    .tile-intro.hero {
+      z-index: 0;
+      overflow: hidden;
+      padding: 30px var(--intro-pad) 22px;
+    }
+
+    .tile-intro .hero-card {
+      grid-template-columns: var(--avatar) minmax(0, 1fr);
+      gap: var(--intro-gap);
+      margin-bottom: 24px;
+    }
+
+    .tile-intro .avatar-wrap {
+      width: var(--avatar);
+      height: var(--avatar);
+    }
+
+    .tile-intro .dancing-men {
+      --man: 13.5px;
+      margin-top: 18px;
+    }
+
+    .tile-intro .hero-text h1 {
+      font-size: 2.4rem;
+    }
+
+    .tile-intro .hero-latin {
+      font-size: 1.3rem;
+    }
+
+    .tile-intro .hero-lede {
+      margin-top: 10px;
+    }
+
+    .tile-intro .hero-lede:is(.lang-en, .lang-de) {
+      max-width: 26em;
+      font-size: 1.2rem;
+      line-height: 1.4;
+    }
+
+    .tile-intro .hero-lede.lang-zh {
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .tile-intro .hero-text .subtitle {
+      margin-top: 10px;
+    }
+
+    /* The contact row as two deliberate lines: the email, then the four
+       profiles. No dots between the items. */
+    .tile-intro .hero-contact {
+      display: grid;
+      grid-template-columns: repeat(4, auto);
+      justify-content: start;
+      gap: 6px 18px;
+      margin-top: 16px;
+      font-size: 0.88rem;
+    }
+
+    .tile-intro .hero-contact .email-link {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+
+    .tile-intro .hero-contact .sep {
+      display: none;
+    }
+
+    .tile-intro .hero-open {
+      margin: 10px 0 0;
+      font-size: 0.86rem;
+    }
+
+    /* The rest: a row of quiet links along the foot of the tile, under a
+       hairline. Each opens one section. */
+    .intro-index {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 22px;
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 0.88rem;
+    }
+
+    .intro-index a {
+      color: var(--muted);
+    }
+
+    .intro-index a:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* ---- Research ------------------------------------------------------- */
+    .tile-research {
+      background: var(--accent-soft);
+      border-color: transparent;
+    }
+
+    .tile-research .tile-label,
+    .tile-research .tile-foot {
+      color: var(--accent);
+    }
+
+    .tile-research .tile-foot {
+      font-weight: 500;
+    }
+
+    .research-line {
+      margin: 0;
+      max-width: 24em;
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 500;
+      line-height: 1.28;
+      letter-spacing: -0.005em;
+      text-wrap: balance;
+    }
+
+    [data-lang="zh"] .research-line {
+      font-family: var(--font-body);
+      font-size: 1.24rem;
+      font-weight: 600;
+      line-height: 1.6;
+      letter-spacing: 0.01em;
+    }
+
+    .research-sub {
+      margin: 10px 0 0;
+      max-width: 38em;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    /* ---- Demo: words on the left, a live miniature on the right ---------- */
+    .tile-demo {
+      flex-direction: row;
+      gap: 20px;
+    }
+
+    .demo-text {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 0;
+      min-width: 0;
+    }
+
+    .demo-title {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .demo-sub {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+
+    .tile-demo .tile-foot {
+      color: var(--accent);
+      font-size: 0.84rem;
+    }
+
+    .mini-lattice {
+      position: relative;
+      z-index: 1;
+      flex: 0 0 44%;
+      min-height: 120px;
+      cursor: pointer;
+    }
+
+    .mini-lattice svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .mini-edge {
+      stroke: color-mix(in srgb, var(--muted) 38%, var(--tile));
+      stroke-width: 1.1;
+      transition: stroke 0.2s ease, opacity 0.2s ease;
+    }
+
+    .mini-node {
+      fill: var(--tile);
+      stroke: var(--muted);
+      stroke-width: 1.2;
+      transition: fill 0.2s ease, stroke 0.2s ease, opacity 0.2s ease;
+    }
+
+    .mini-lattice.has-focus .mini-edge:not(.is-on),
+    .mini-lattice.has-focus .mini-node:not(.is-on) {
+      opacity: 0.35;
+    }
+
+    .mini-edge.is-on {
+      stroke: var(--accent);
+    }
+
+    .mini-node.is-on {
+      stroke: var(--accent);
+    }
+
+    .mini-node.is-here {
+      fill: var(--accent);
+    }
+
+    /* ---- Papers --------------------------------------------------------- */
+    /* Venue on the left, status on the right; authors with the links. */
+    .paper-head,
+    .paper-byline {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .paper-head .paper-status {
+      flex: none;
+      margin-top: -1px;
+    }
+
+    .paper-title {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 600;
+      line-height: 1.45;
+      letter-spacing: -0.003em;
+      text-wrap: pretty;
+    }
+
+    .paper-byline {
+      align-items: flex-end;
+      margin-top: auto;
+      padding-top: 12px;
+    }
+
+    .paper-authors {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    .paper-authors strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .paper-status {
+      color: var(--muted);
+      font-size: 0.76rem;
+      line-height: 1.4;
+    }
+
+    .paper-links {
+      display: flex;
+      flex: none;
+      gap: 6px;
+    }
+
+    .tile .pub-btn {
+      background: var(--tile);
+      white-space: nowrap;
+    }
+
+    /* Chinese: a clause that should not be broken across two lines. */
+    .keep {
+      display: inline-block;
+    }
+
+    /* Words that should not be broken across two lines (set by the build in
+       paper titles, around compounds such as "Three-Way"). */
+    .nobr {
+      white-space: nowrap;
+    }
+
+    /* ---- Wide tiles: News, and the visitor map below the grid ------------
+       The label on the left, like the sections of the old page; the content
+       starts on the profile text's line. */
+    .tile-wide,
+    .bento-page .visitors {
+      display: grid;
+      grid-template-columns: calc(var(--intro-pad) + var(--avatar) + var(--intro-gap) - var(--tile-pad)) minmax(0, 1fr);
+      align-items: start;
+    }
+
+    .tile-news .timeline {
+      max-width: 46em;
+    }
+
+    .tile .timeline .timeline-item::before {
+      background: var(--tile);
+    }
+
+    .bento-page .visitors {
+      grid-template-areas:
+        "head map"
+        "hint map";
+      grid-template-rows: auto 1fr;
+      margin-top: var(--gap);
+      padding: var(--tile-pad);
+      background: var(--tile);
+      border: 1px solid var(--tile-line);
+      border-radius: var(--tile-radius);
+    }
+
+    .bento-page .visitors[hidden] {
+      display: none;
+    }
+
+    .bento-page .visitors-head {
+      grid-area: head;
+      display: block;
+      margin: 0;
+    }
+
+    .bento-page .visitors-title {
+      margin: 0 0 12px;
+      font-size: 0.68rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    [data-lang="zh"] .bento-page .visitors-title {
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+    }
+
+    .bento-page .visitor-stats {
+      display: grid;
+      gap: 2px;
+      font-size: 0.88rem;
+    }
+
+    /* The map takes the whole content column (it draws itself to the
+       width it is given). */
+    .bento-page .visitor-canvas {
+      grid-area: map;
+    }
+
+    .bento-page .visitor-hint {
+      grid-area: hint;
+      align-self: end;
+      max-width: 15em;
+      margin: 12px 0 0;
+      padding-right: 24px;
+      font-size: 0.82rem;
+    }
+
+    .bento-page .footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px 20px;
+      padding: 22px 2px 40px;
+      border-top: 0;
+      font-size: 0.8rem;
+    }
+
+    .bento-page .footer p {
+      margin: 0;
+    }
+
+    /* ---- Sheets ----------------------------------------------------------- */
+    /* One reading measure wide (36rem, about 70 characters a line, as the
+       research statement on the old page), so the text fills the sheet with
+       the same margin on both sides. The 2px are the sheet's border. */
+    .sheet {
+      --sheet-pad-x: 52px;
+      width: min(calc(36rem + 2 * var(--sheet-pad-x) + 2px), calc(100% - 32px));
+      max-width: none;
+      max-height: min(88vh, 980px);
+      padding: 0;
+      border: 1px solid var(--tile-line);
+      border-radius: 20px;
+      background: var(--tile);
+      color: var(--text);
+      box-shadow: 0 30px 90px -20px rgba(20, 18, 14, 0.35);
+      overflow: hidden;
+    }
+
+    .sheet::backdrop {
+      background: rgba(24, 22, 18, 0.3);
+      -webkit-backdrop-filter: blur(3px);
+      backdrop-filter: blur(3px);
+    }
+
+    .sheet-scroll {
+      --sheet-pad-top: 44px;
+      max-height: min(88vh, 980px);
+      overflow: auto;
+      overscroll-behavior: contain;
+      padding: var(--sheet-pad-top) var(--sheet-pad-x) 48px;
+    }
+
+    /* Outside the scrolling part, so it stays in the corner. */
+    .sheet-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: var(--tile);
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .sheet-close:hover {
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .sheet-close svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .sheet[open] {
+        animation: sheet-in 0.22s ease-out;
+      }
+
+      .sheet[open]::backdrop {
+        animation: backdrop-in 0.22s ease-out;
+      }
+    }
+
+    @keyframes sheet-in {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+    }
+
+    @keyframes backdrop-in {
+      from { opacity: 0; }
+    }
+
+    /* A page section, set as a single column inside its sheet. */
+    .sheet .section {
+      display: block;
+      padding: 0;
+      border-top: 0;
+      scroll-margin-top: var(--sheet-pad-top);
+    }
+
+    .sheet .section::before,
+    .sheet .section-header::before {
+      content: none;
+    }
+
+    .sheet .section > .section-header {
+      position: static;
+      margin-bottom: 18px;
+    }
+
+    .sheet .section-title,
+    .sheet-title {
+      font-size: 1.65rem;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      text-wrap: balance;
+    }
+
+    [data-lang="zh"] :is(.sheet .section-title, .sheet-title) {
+      font-family: var(--font-body);
+      font-size: 1.3rem;
+      letter-spacing: 0;
+      line-height: 1.45;
+    }
+
+    .sheet .timeline {
+      padding-left: 22px;
+    }
+
+    .hy-manual {
+      -webkit-hyphens: manual;
+      hyphens: manual;
+    }
+
+    /* The sheet is the measure now. */
+    .sheet :is(#about, #research) .card > p {
+      max-width: none;
+    }
+
+    /* Prose in a sheet is justified in every language, like a printed page:
+       both edges of the text are straight. Hyphenation (in the page's
+       language, set on <html> by the language switch) keeps the gaps between
+       words even. Lines are filled in order, as in the Chinese rule of the
+       old page. On a phone the lines are too short for this, and English and
+       German keep a ragged edge there. */
+    @media (min-width: 681px) {
+      .sheet :is(.card p:not(.project-tagline, .project-links), .timeline-item p, .contact-open, .sheet-text) {
+        text-align: justify;
+        -webkit-hyphens: auto;
+        hyphens: auto;
+        /* Only words of six letters or more, with at least three on each
+           side of the break; never more than two hyphens in a row. */
+        hyphenate-limit-chars: 6 3 3;
+        -webkit-hyphenate-limit-before: 3;
+        -webkit-hyphenate-limit-after: 3;
+        -webkit-hyphenate-limit-lines: 2;
+        text-wrap: wrap;
+      }
+    }
+
+    .sheet .timeline .timeline-item::before {
+      background: var(--tile);
+    }
+
+    .sheet-paper {
+      scroll-margin-top: var(--sheet-pad-top);
+    }
+
+    .sheet-paper .paper-authors {
+      margin-top: 12px;
+      font-size: 0.92rem;
+    }
+
+    .sheet-text {
+      margin: 18px 0 0;
+      line-height: 1.7;
+    }
+
+    .sheet-paper .paper-links {
+      margin: 20px 0 0;
+    }
+
+    .sheet-card.card {
+      margin-top: 18px;
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+
+    /* ---- Narrower windows ------------------------------------------------- */
+    @media (max-width: 1099px) {
+      .bento {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-areas:
+          "intro    intro"
+          "research demo"
+          "papers   papers"
+          "news     news";
+      }
+
+      .papers {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      /* An odd one out takes the whole row. */
+      .papers > .tile:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+      }
+
+      .tile-demo {
+        flex-direction: column;
+      }
+
+      .mini-lattice {
+        flex: 1 0 140px;
+        order: -1;
+        margin-bottom: 12px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .tile-wide,
+      .bento-page .visitors {
+        display: block;
+      }
+
+      .bento-page .visitor-canvas {
+        margin-top: 4px;
+      }
+
+      .bento-page .visitor-hint {
+        max-width: none;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .bento-page .nav-inner,
+      .bento-wrap {
+        width: calc(100% - 28px);
+      }
+
+      .bento {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: none;
+        gap: 12px;
+      }
+
+      .bento > * {
+        grid-area: auto;
+      }
+
+      .papers {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+      }
+
+      .tile-intro.hero {
+        padding: 24px 22px;
+      }
+
+      .tile-intro .hero-card {
+        display: block;
+      }
+
+      .tile-intro .hero-side {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 18px;
+      }
+
+      .tile-intro .avatar-wrap {
+        flex: none;
+        width: 112px;
+        height: 112px;
+      }
+
+      .tile-intro .dancing-men {
+        --man: 12px;
+        width: auto;
+        margin: 0;
+      }
+
+      .tile-intro .hero-text h1 {
+        font-size: 2.2rem;
+      }
+
+      .tile-intro .hero-lede.lang-zh {
+        font-size: 0.9rem;
+      }
+
+      .tile-intro .hero-contact {
+        grid-template-columns: repeat(2, auto);
+      }
+
+      /* Two rows of three, in columns, rather than a ragged wrap. */
+      .intro-index {
+        display: grid;
+        grid-template-columns: repeat(3, auto);
+        justify-content: start;
+        gap: 6px 24px;
+      }
+
+      .sheet {
+        width: 100%;
+        max-height: 92vh;
+        margin: auto 0 0;
+        border-radius: 20px 20px 0 0;
+      }
+
+      .sheet {
+        --sheet-pad-x: 22px;
+      }
+
+      .sheet-scroll {
+        --sheet-pad-top: 40px;
+        max-height: 92vh;
+        padding: var(--sheet-pad-top) var(--sheet-pad-x) 40px;
+      }
+    }
+
+  </style>
 </head>
-<body>
+
+<body class="bento-page">
   <a class="skip-link" href="#main-content" data-i18n data-lang-en="Skip to main content" data-lang-zh="跳到主要内容" data-lang-de="Zum Hauptinhalt springen">Skip to main content</a>
+
   <header class="navbar">
     <div class="nav-inner">
       <a class="logo" href="#">
@@ -1997,28 +2863,7 @@
         <span class="lang-de">Tejing Wang</span>
       </a>
       <div class="nav-right">
-        <div class="nav-links-wrap">
-          <nav class="nav-links">
-            <a href="#about"><span class="lang-en">About</span><span class="lang-zh">关于</span><span class="lang-de">Über mich</span></a>
-            <a href="#research"><span class="lang-en">Research</span><span class="lang-zh">研究陈述</span><span class="lang-de">Forschung</span></a>
-            <a href="#publications"><span class="lang-en">Publications</span><span class="lang-zh">论文发表</span><span class="lang-de">Publikationen</span></a>
-            <a href="#education"><span class="lang-en">Education</span><span class="lang-zh">教育背景</span><span class="lang-de">Ausbildung</span></a>
-            <a href="#experience"><span class="lang-en">Experience</span><span class="lang-zh">科研经历</span><span class="lang-de">Erfahrung</span></a>
-            <a href="#projects"><span class="lang-en">Projects</span><span class="lang-zh">项目经历</span><span class="lang-de">Projekte</span></a>
-            <div class="nav-more">
-              <button class="nav-more-btn" id="navMoreBtn" type="button" aria-expanded="false" aria-controls="navMoreMenu">
-                <span class="lang-en">More</span><span class="lang-zh">更多</span><span class="lang-de">Mehr</span><span class="nav-caret" aria-hidden="true"></span>
-              </button>
-              <div class="nav-more-menu" id="navMoreMenu" hidden>
-                <a href="#news"><span class="lang-en">News</span><span class="lang-zh">动态</span><span class="lang-de">Aktuelles</span></a>
-                <a href="#skills"><span class="lang-en">Skills</span><span class="lang-zh">技能</span><span class="lang-de">Kenntnisse</span></a>
-                <a href="#awards"><span class="lang-en">Awards</span><span class="lang-zh">获奖情况</span><span class="lang-de">Auszeichnungen</span></a>
-                <a href="#contact"><span class="lang-en">Contact</span><span class="lang-zh">联系方式</span><span class="lang-de">Kontakt</span></a>
-                <a href="lattice.html"><span class="lang-en">Concept Lattice Demo</span><span class="lang-zh">概念格演示</span><span class="lang-de">Begriffsverband-Demo</span></a>
-              </div>
-            </div>
-          </nav>
-        </div>
+        
         <div class="lang-switch" role="group" aria-label="Language">
           <button class="lang-btn" data-lang="en" type="button">EN</button>
           <span>/</span>
@@ -2034,8 +2879,9 @@
     </div>
   </header>
 
-  <main class="container" id="main-content">
-    <section class="hero">
+  <main class="bento-wrap" id="main-content">
+    <div class="bento">
+    <section class="tile tile-intro hero" aria-label="Profile">
       <div class="hero-card">
         <div class="hero-side">
           <div class="avatar-wrap">
@@ -2053,14 +2899,11 @@
             <span class="hero-latin lang-zh" lang="en">Tejing Wang</span>
           </div>
           <p class="hero-lede lang-en">Undergraduate in Artificial Intelligence at Shaanxi Normal University, and an incoming master’s student in Computer Science and Technology.</p>
-          <p class="hero-lede lang-zh">陕西师范大学人工智能专业本科生，将在本校攻读计算机科学与技术学术型硕士。</p>
+          <p class="hero-lede lang-zh"><span class="keep">陕西师范大学人工智能专业本科生，</span><span class="keep">将在本校攻读计算机科学与技术学术型硕士。</span></p>
           <p class="hero-lede lang-de">Ich studiere Künstliche Intelligenz im Bachelor an der Shaanxi Normal University und beginne dort demnächst das Masterstudium in Informatik und Technologie.</p>
           <p class="subtitle lang-en"><span class="nw">Formal Concept Analysis</span> <span class="nw">Neuro-Symbolic AI</span></p>
           <p class="subtitle lang-zh"><span class="nw">形式概念分析</span> <span class="nw">神经符号人工智能</span></p>
           <p class="subtitle lang-de"><span class="nw">Formale Begriffsanalyse</span> <span class="nw">Neurosymbolische KI</span></p>
-          <p class="hero-demo">
-            <a href="lattice.html"><svg class="hero-icon is-stroke" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="2.4"/><circle cx="4" cy="12" r="2.4"/><circle cx="20" cy="12" r="2.4"/><circle cx="12" cy="20" r="2.4"/><path d="M10.3 5.7 5.7 10.3M13.7 5.7l4.6 4.6M5.7 13.7l4.6 4.6M18.3 13.7l-4.6 4.6"/></svg><span class="lang-en">Try the interactive concept lattice <span class="hero-demo-end">demo<span class="hero-demo-arrow" aria-hidden="true">→</span></span></span><span class="lang-zh">试试概念格交互<span class="hero-demo-end">演示<span class="hero-demo-arrow" aria-hidden="true">→</span></span></span><span class="lang-de">Zur interaktiven <span class="hero-demo-end">Begriffsverband-Demo<span class="hero-demo-arrow" aria-hidden="true">→</span></span></span></a>
-          </p>
           <div class="hero-contact">
             <a class="email-link" href="#contact" data-u="42312205" data-d="snnu.edu.cn"><svg class="hero-icon is-stroke" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7.5 8.5 6 8.5-6"/></svg><span class="email-text">42312205 [at] snnu [dot] edu [dot] cn</span></a>
             <span class="sep" aria-hidden="true">·</span>
@@ -2085,40 +2928,153 @@
           </p>
         </div>
       </div>
+      <nav class="intro-index" aria-label="More about me">
+        <a href="#education"><span class="lang-en">Education</span><span class="lang-zh">教育背景</span><span class="lang-de">Ausbildung</span></a>
+        <a href="#experience"><span class="lang-en">Experience</span><span class="lang-zh">科研经历</span><span class="lang-de">Erfahrung</span></a>
+        <a href="#projects"><span class="lang-en">Projects</span><span class="lang-zh">项目经历</span><span class="lang-de">Projekte</span></a>
+        <a href="#skills"><span class="lang-en">Skills</span><span class="lang-zh">技能</span><span class="lang-de">Kenntnisse</span></a>
+        <a href="#awards"><span class="lang-en">Awards</span><span class="lang-zh">获奖情况</span><span class="lang-de">Auszeichnungen</span></a>
+        <a href="#contact"><span class="lang-en">Contact</span><span class="lang-zh">联系方式</span><span class="lang-de">Kontakt</span></a>
+      </nav>
     </section>
 
-    <section class="section" id="about">
-      <div class="section-header">
-        <h2 class="section-title"><span class="lang-en">About</span><span class="lang-zh">关于</span><span class="lang-de">Über mich</span></h2>
-      </div>
+    <article class="tile tile-research is-link">
+      <h2 class="tile-label"><span class="lang-en">Research</span><span class="lang-zh">研究</span><span class="lang-de">Forschung</span></h2>
+      <p class="research-line lang-en">I use formal concept analysis to make what large language models know checkable and repairable.</p>
+        <p class="research-line lang-zh"><span class="keep">我用形式概念分析，</span><span class="keep">让大语言模型的知识可检验、可修正。</span></p>
+        <p class="research-line lang-de">Ich nutze die Formale Begriffsanalyse, um das Wissen großer Sprachmodelle überprüfbar und korrigierbar zu machen.</p>
+      <p class="research-sub lang-en">The model judges; a formal structure draws the conclusion.</p>
+        <p class="research-sub lang-zh">模型给出判断，形式结构得出结论。</p>
+        <p class="research-sub lang-de">Das Modell urteilt, eine formale Struktur zieht den Schluss.</p>
+      <p class="tile-foot"><a class="tile-link" href="#research"><span class="lang-en">Read the research statement</span><span class="lang-zh">阅读研究陈述</span><span class="lang-de">Forschungsprofil lesen</span><span class="tile-arrow" aria-hidden="true">→</span></a></p>
+    </article>
 
-      <div class="list">
-        <div class="card">
-          <p class="lang-en">
-            I am a student in Artificial Intelligence at <a href="https://www.snnu.edu.cn/" target="_blank">Shaanxi Normal University</a>, continuing on to
-            an academic master’s program there in the <a href="https://ccs.snnu.edu.cn/" target="_blank">School of Artificial Intelligence and Computer
-            Science</a>, advised by <a href="https://fhaocs.github.io/" target="_blank">Prof. Fei Hao</a>.
-          </p>
-          <p class="lang-zh">
-            我是<a href="https://www.snnu.edu.cn/" target="_blank">陕西师范大学</a>人工智能专业的学生，本科毕业后将继续在本校<a href="https://ccs.snnu.edu.cn/" target="_blank">人工智能与计算机科学学院</a>攻读学术型硕士学位，导师为<a href="https://fhaocs.github.io/" target="_blank">郝飞教授</a>。
-          </p>
-          <p class="lang-de">
-            Ich studiere Künstliche Intelligenz an der <a href="https://www.snnu.edu.cn/" target="_blank">Shaanxi Normal University</a> und setze mein Studium dort im forschungsorientierten Masterstudiengang an der <a href="https://ccs.snnu.edu.cn/" target="_blank">Fakultät für Künstliche Intelligenz und Informatik</a> fort, betreut von <a href="https://fhaocs.github.io/" target="_blank">Prof. Fei Hao</a>.
-          </p>
-          <p class="lang-en">
-            I work on formal concept analysis and neuro-symbolic AI.
-          </p>
-          <p class="lang-zh">
-            我的研究方向是形式概念分析与神经符号人工智能。
-          </p>
-          <p class="lang-de">
-            Ich forsche zur Formalen Begriffsanalyse und zur neurosymbolischen KI.
-          </p>
+    <article class="tile tile-demo is-link">
+      <div class="demo-text">
+        <p class="tile-label"><span class="lang-en">Interactive demo</span><span class="lang-zh">交互演示</span><span class="lang-de">Interaktive Demo</span></p>
+        <h2 class="demo-title"><a class="tile-link" href="lattice.html#p=living"><span class="lang-en">Concept lattice demo</span><span class="lang-zh">概念格演示</span><span class="lang-de">Begriffsverband-Demo</span></a></h2>
+        <p class="demo-sub lang-en">Enter a formal context and see its classical and three-way lattices drawn live.</p>
+        <p class="demo-sub lang-zh">输入一个形式背景，实时画出它的经典概念格与三支概念格。</p>
+        <p class="demo-sub lang-de">Einen formalen Kontext eingeben und seine klassischen und Drei-Wege-Verbände live sehen.</p>
+        <p class="tile-foot"><span class="lang-en">Open the demo</span><span class="lang-zh">打开演示</span><span class="lang-de">Demo öffnen</span><span class="tile-arrow" aria-hidden="true">→</span></p>
+      </div>
+      <div class="mini-lattice" id="miniLattice" aria-hidden="true"></div>
+    </article>
+
+    <div class="papers" id="publications">
+      <!-- BEGIN GENERATED: papers — edit data/content.mjs, then run "node tools/build.mjs" -->
+      <article class="tile tile-paper is-link">
+        <div class="paper-head">
+          <p class="tile-label">ACM Computing Surveys</p>
+          <span class="paper-status"><span class="lang-en">Under review</span><span class="lang-zh">审稿中</span><span class="lang-de">In Begutachtung</span></span>
+        </div>
+        <h2 class="paper-title"><a class="tile-link" href="#paper-survey"><span class="lang-en"><span class="nobr">Neuro-Symbolic</span> Agentic AI: A Survey on Planning, Memory, and Verification</span><span class="lang-zh">神经符号智能体：规划、记忆与验证综述</span><span class="lang-de"><span class="nobr">Neuro-Symbolic</span> Agentic AI: A Survey on Planning, Memory, and Verification</span></a></h2>
+        <div class="paper-byline">
+          <p class="paper-authors"><strong>Tejing Wang</strong>, Fei Hao</p>
+          <div class="paper-links" role="group" aria-label="Paper links / 论文链接">
+            <a class="pub-btn" href="https://github.com/dank666/NeSy-Database" target="_blank" rel="noopener"><span class="lang-en">Data</span><span class="lang-zh">数据</span><span class="lang-de">Daten</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="tile tile-paper is-link">
+        <div class="paper-head">
+          <p class="tile-label">Information Sciences</p>
+          <span class="paper-status"><span class="lang-en">Under review</span><span class="lang-zh">审稿中</span><span class="lang-de">In Begutachtung</span></span>
+        </div>
+        <h2 class="paper-title"><a class="tile-link" href="#paper-voting"><span class="lang-en">When Is Voting Enough? Fusing the Judgements of Large Language Models on Single and <span class="nobr">Set-Valued</span> Answers</span><span class="lang-zh">何时投票就够了？融合大语言模型在单一答案与集合型答案上的判断</span><span class="lang-de">When Is Voting Enough? Fusing the Judgements of Large Language Models on Single and <span class="nobr">Set-Valued</span> Answers</span></a></h2>
+        <div class="paper-byline">
+          <p class="paper-authors"><strong>Tejing Wang</strong></p>
+          <div class="paper-links" role="group" aria-label="Paper links / 论文链接">
+            <a class="pub-btn" href="https://doi.org/10.5281/zenodo.23759875" target="_blank" rel="noopener"><span class="lang-en">Data</span><span class="lang-zh">数据</span><span class="lang-de">Daten</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="tile tile-paper is-link">
+        <div class="paper-head">
+          <p class="tile-label">Applied Soft Computing</p>
+          <span class="paper-status"><span class="lang-en">Under review</span><span class="lang-zh">审稿中</span><span class="lang-de">In Begutachtung</span></span>
+        </div>
+        <h2 class="paper-title"><a class="tile-link" href="#paper-geography"><span class="lang-en">Leveraging Large Language Model and <span class="nobr">Three-Way</span> Concept Analysis for Automated Geography <span class="nobr">Multiple-Choice</span> Question Answering</span><span class="lang-zh">融合大语言模型与三支概念分析的地理多选题自动解答</span><span class="lang-de">Leveraging Large Language Model and <span class="nobr">Three-Way</span> Concept Analysis for Automated Geography <span class="nobr">Multiple-Choice</span> Question Answering</span></a></h2>
+        <div class="paper-byline">
+          <p class="paper-authors"><strong>Tejing Wang</strong>, Yongzheng Li, Fei Hao, Jianjun Qi, Ting Qian</p>
+          <div class="paper-links" role="group" aria-label="Paper links / 论文链接">
+            <a class="pub-btn" href="https://github.com/dank666/GeoMCQ-3WCA" target="_blank" rel="noopener"><span class="lang-en">Code</span><span class="lang-zh">代码</span><span class="lang-de">Code</span></a>
+          </div>
+        </div>
+      </article>
+      <!-- END GENERATED: papers -->
+    </div>
+
+    <section class="tile tile-wide tile-news" id="news" aria-labelledby="newsLabel">
+      <h2 class="tile-label" id="newsLabel"><span class="lang-en">News</span><span class="lang-zh">动态</span><span class="lang-de">Aktuelles</span></h2>
+      <!-- BEGIN GENERATED: news — edit data/content.mjs, then run "node tools/build.mjs" -->
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-meta lang-en"><span>Sep 2026</span></div>
+          <div class="timeline-meta lang-zh"><span>2026 年 9 月</span></div>
+          <div class="timeline-meta lang-de"><span>Sept. 2026</span></div>
+          <p class="lang-en">Admitted to the academic master’s program at Shaanxi Normal University (starting Sep 2027), advised by Prof. Fei Hao.</p>
+          <p class="lang-zh">获得陕西师范大学学术型硕士录取资格，2027 年 9 月入学，导师为郝飞教授。</p>
+          <p class="lang-de">Zulassung zum forschungsorientierten Masterstudiengang an der Shaanxi Normal University (Beginn: Sept. 2027), betreut von Prof. Fei Hao.</p>
         </div>
       </div>
+      <!-- END GENERATED: news -->
     </section>
+    </div>
 
-    <section class="section" id="research">
+    <aside class="visitors" id="visitors" aria-labelledby="visitorsTitle" hidden>
+      <div class="visitors-head">
+        <h2 class="visitors-title" id="visitorsTitle"><span class="lang-en">Visitors</span><span class="lang-zh">访客</span><span class="lang-de">Besuche</span></h2>
+        <p class="visitor-stats">
+          <span>
+            <span class="lang-en">Total visits</span><span class="lang-zh">总访问数</span><span class="lang-de">Besuche insgesamt</span>
+            <strong id="visitorTotal">–</strong>
+          </span>
+          <span>
+            <span class="lang-en">Countries / regions</span><span class="lang-zh">国家或地区数</span><span class="lang-de">Länder / Regionen</span>
+            <strong id="visitorCountries">–</strong>
+          </span>
+        </p>
+      </div>
+      <div class="visitor-canvas" id="visitorCanvas"></div>
+      <p class="visitor-hint">
+        <span class="lang-en">Each dot is a city — bigger and darker means more visits.</span>
+        <span class="lang-zh">每个圆点代表一座城市，圆点越大、颜色越深，访问越多。</span>
+        <span class="lang-de">Jeder Punkt steht für eine Stadt – je größer und dunkler, desto mehr Besuche.</span>
+      </p>
+    </aside>
+
+    <footer class="footer">
+      <p>
+        <span class="lang-en">© 2026 Tejing Wang</span>
+        <span class="lang-zh">© 2026 王特警</span>
+        <span class="lang-de">© 2026 Tejing Wang</span>
+        <a class="footer-star" href="constellation.html" data-i18n-title data-title-en="Constellation" data-title-zh="星座" data-title-de="Konstellation" title="Constellation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.5 5.5 4.5 9.5 10 10-5.5.5-9.5 4.5-10 10-.5-5.5-4.5-9.5-10-10 5.5-.5 9.5-4.5 10-10z"/></svg><span class="sr-only"><span class="lang-en">Constellation</span><span class="lang-zh">星座</span><span class="lang-de">Konstellation</span></span></a>
+      </p>
+      <p>
+        <span class="lang-en">Last updated: <span class="js-updated-en">December 2026</span></span>
+        <span class="lang-zh">最后更新：<span class="js-updated-zh">2026 年 12 月</span></span>
+        <span class="lang-de">Zuletzt aktualisiert: <span class="js-updated-de">Dezember 2026</span></span>
+      </p>
+      <p id="privacyNote">
+        <span class="lang-en">Only anonymous, city-level visit counts are collected — no IP addresses are recorded.</span>
+        <span class="lang-zh">仅统计城市级别的匿名访问次数，不记录 IP 地址。</span>
+        <span class="lang-de">Erfasst werden nur anonyme Besuchszahlen auf Stadtebene – IP-Adressen werden nicht gespeichert.</span>
+      </p>
+      <p id="analyticsNote" hidden>
+        <span class="lang-en">Only anonymous statistics are collected — city-level visit counts, plus page views and referrers via GoatCounter. No cookies, no IP addresses stored, no personal data.</span>
+        <span class="lang-zh">仅收集匿名统计：城市级别的访问次数，以及通过 GoatCounter 统计的页面浏览量和来源。不使用 cookie，不存储 IP 地址，不收集个人信息。</span>
+        <span class="lang-de">Erfasst werden nur anonyme Statistiken – Besuchszahlen auf Stadtebene sowie Seitenaufrufe und Verweisquellen über GoatCounter. Keine Cookies, keine gespeicherten IP-Adressen, keine personenbezogenen Daten.</span>
+      </p>
+    </footer>
+
+    <span class="sr-only" id="bibStatus" role="status" aria-live="polite"></span>
+  </main>
+
+  <dialog class="sheet" id="sheet-research" aria-label="Research statement">
+    <button class="sheet-close" type="button" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="sheet-scroll">
+      <section class="section" id="research">
       <div class="section-header">
         <h2 class="section-title"><span class="lang-en">Research Statement</span><span class="lang-zh">研究陈述</span><span class="lang-de">Forschungsprofil</span></h2>
       </div>
@@ -2141,7 +3097,7 @@
           </p>
           <p class="lang-en">
             This question runs through my work on geography question answering with three-way concept
-            analysis, on planning, memory, and verification in neuro-symbolic agents, and on fusing the
+            analysis, on planning, memory, and verification in <span class="hy-manual">neuro-symbolic</span> agents, and on fusing the
             judgements of several large language models. Across these topics, I want to understand what
             a symbolic structure can guarantee about a model, and under which conditions the guarantee
             holds.
@@ -2171,92 +3127,89 @@
         </div>
       </div>
     </section>
+    </div>
+  </dialog>
 
-    <section class="section" id="publications">
-      <div class="section-header">
-        <h2 class="section-title"><span class="lang-en">Publications</span><span class="lang-zh">论文发表</span><span class="lang-de">Publikationen</span></h2>
-      </div>
-
-      <!-- BEGIN GENERATED: publications — edit data/content.mjs, then run "node tools/build.mjs" -->
-      <div class="list">
-        <div class="publication-item pub-card">
-          <div class="publication-title lang-en">Neuro-Symbolic Agentic AI: A Survey on Planning, Memory, and Verification</div>
-          <div class="publication-title lang-zh">神经符号智能体：规划、记忆与验证综述</div>
-          <div class="publication-title lang-de">Neuro-Symbolic Agentic AI: A Survey on Planning, Memory, and Verification</div>
-          <div class="publication-authors"><strong>Tejing Wang</strong>, Fei Hao</div>
-          <div class="pub-status-row">
-            <span class="status-pill status-under-review"><span class="lang-en">Under Review</span><span class="lang-zh">审稿中</span><span class="lang-de">In Begutachtung</span></span>
-            <span class="publication-meta lang-en"><em>ACM Computing Surveys</em></span>
-            <span class="publication-meta lang-zh"><em>ACM Computing Surveys</em></span>
-            <span class="publication-meta lang-de"><em>ACM Computing Surveys</em></span>
-            <div class="pub-links" role="group" aria-label="Paper links / 论文链接">
-              <a class="pub-btn" href="https://github.com/dank666/NeSy-Database" target="_blank" rel="noopener"><span class="lang-en">Data</span><span class="lang-zh">数据</span><span class="lang-de">Daten</span></a>
-            </div>
-          </div>
-        </div>
-        <div class="publication-item pub-card">
-          <div class="publication-title lang-en">When Is Voting Enough? Fusing the Judgements of Large Language Models on Single and Set-Valued Answers</div>
-          <div class="publication-title lang-zh">何时投票就够了？融合大语言模型在单一答案与集合型答案上的判断</div>
-          <div class="publication-title lang-de">When Is Voting Enough? Fusing the Judgements of Large Language Models on Single and Set-Valued Answers</div>
-          <div class="publication-authors"><strong>Tejing Wang</strong></div>
-          <div class="pub-status-row">
-            <span class="status-pill status-under-review"><span class="lang-en">Under Review</span><span class="lang-zh">审稿中</span><span class="lang-de">In Begutachtung</span></span>
-            <span class="publication-meta lang-en"><em>Information Sciences</em></span>
-            <span class="publication-meta lang-zh"><em>Information Sciences</em></span>
-            <span class="publication-meta lang-de"><em>Information Sciences</em></span>
-            <div class="pub-links" role="group" aria-label="Paper links / 论文链接">
-              <a class="pub-btn" href="https://doi.org/10.5281/zenodo.23759875" target="_blank" rel="noopener"><span class="lang-en">Data</span><span class="lang-zh">数据</span><span class="lang-de">Daten</span></a>
-            </div>
-          </div>
-        </div>
-        <div class="publication-item pub-card">
-          <div class="publication-title lang-en">Leveraging Large Language Model and Three-Way Concept Analysis for Automated Geography Multiple-Choice Question Answering</div>
-          <div class="publication-title lang-zh">融合大语言模型与三支概念分析的地理多选题自动解答</div>
-          <div class="publication-title lang-de">Leveraging Large Language Model and Three-Way Concept Analysis for Automated Geography Multiple-Choice Question Answering</div>
-          <div class="publication-authors"><strong>Tejing Wang</strong>, Yongzheng Li, Fei Hao, Jianjun Qi, Ting Qian</div>
-          <div class="pub-status-row">
-            <span class="status-pill status-under-review"><span class="lang-en">Under Review</span><span class="lang-zh">审稿中</span><span class="lang-de">In Begutachtung</span></span>
-            <span class="publication-meta lang-en"><em>Applied Soft Computing</em></span>
-            <span class="publication-meta lang-zh"><em>Applied Soft Computing</em></span>
-            <span class="publication-meta lang-de"><em>Applied Soft Computing</em></span>
-            <div class="pub-links" role="group" aria-label="Paper links / 论文链接">
-              <a class="pub-btn" href="https://github.com/dank666/GeoMCQ-3WCA" target="_blank" rel="noopener"><span class="lang-en">Code</span><span class="lang-zh">代码</span><span class="lang-de">Code</span></a>
-            </div>
-          </div>
-        </div>
-        <span class="sr-only" id="bibStatus" role="status" aria-live="polite"></span>
-      </div>
-      <!-- END GENERATED: publications -->
-    </section>
-
-    <section class="section" id="news">
-      <div class="section-header">
-        <h2 class="section-title"><span class="lang-en">News</span><span class="lang-zh">动态</span><span class="lang-de">Aktuelles</span></h2>
-      </div>
-
-      <!-- BEGIN GENERATED: news — edit data/content.mjs, then run "node tools/build.mjs" -->
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-meta lang-en"><span>Sep 2026</span></div>
-          <div class="timeline-meta lang-zh"><span>2026 年 9 月</span></div>
-          <div class="timeline-meta lang-de"><span>Sept. 2026</span></div>
-          <p class="lang-en">Admitted to the academic master’s program at Shaanxi Normal University (starting Sep 2027), advised by Prof. Fei Hao.</p>
-          <p class="lang-zh">获得陕西师范大学学术型硕士录取资格，2027 年 9 月入学，导师为郝飞教授。</p>
-          <p class="lang-de">Zulassung zum forschungsorientierten Masterstudiengang an der Shaanxi Normal University (Beginn: Sept. 2027), betreut von Prof. Fei Hao.</p>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-meta lang-en"><span>Sep 2026</span></div>
-          <div class="timeline-meta lang-zh"><span>2026 年 9 月</span></div>
-          <div class="timeline-meta lang-de"><span>Sept. 2026</span></div>
-          <p class="lang-en">Released an interactive <a href="lattice.html">concept lattice demo</a>: enter a formal context and see its classical and three-way concept lattices drawn live.</p>
-          <p class="lang-zh">上线交互式<a href="lattice.html">概念格演示</a>：输入一个形式背景，即可实时画出它的经典概念格与三支概念格。</p>
-          <p class="lang-de">Eine interaktive <a href="lattice.html">Begriffsverband-Demo</a> ist online: Einen formalen Kontext eingeben und seinen klassischen sowie seinen Drei-Wege-Begriffsverband live zeichnen lassen.</p>
+  <!-- BEGIN GENERATED: paper-sheets — edit data/content.mjs, then run "node tools/build.mjs" -->
+  <dialog class="sheet" id="sheet-paper-survey" aria-label="Neuro-Symbolic Agentic AI: A Survey on Planning, Memory, and Verification">
+    <button class="sheet-close" type="button" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="sheet-scroll">
+      <div class="sheet-paper" id="paper-survey">
+        <p class="tile-label">ACM Computing Surveys · <span class="lang-en">Under review</span><span class="lang-zh">审稿中</span><span class="lang-de">In Begutachtung</span></p>
+        <h2 class="sheet-title lang-en"><span class="nobr">Neuro-Symbolic</span> Agentic AI: A Survey on Planning, Memory, and Verification</h2>
+        <h2 class="sheet-title lang-zh">神经符号智能体：规划、记忆与验证综述</h2>
+        <h2 class="sheet-title lang-de"><span class="nobr">Neuro-Symbolic</span> Agentic AI: A Survey on Planning, Memory, and Verification</h2>
+        <p class="paper-authors"><strong>Tejing Wang</strong>, Fei Hao</p>
+        <p class="sheet-text lang-en">How symbolic methods support planning, memory and verification in agents built on large language models, and what each approach can guarantee.</p>
+        <p class="sheet-text lang-zh">符号方法如何支撑基于大语言模型的智能体的规划、记忆与验证，以及各类方法能提供怎样的保证。</p>
+        <p class="sheet-text lang-de">Wie symbolische Methoden Planung, Gedächtnis und Verifikation in Agenten auf Basis großer Sprachmodelle stützen – und was die einzelnen Ansätze garantieren können.</p>
+        <div class="paper-links" role="group" aria-label="Paper links / 论文链接">
+          <a class="pub-btn" href="https://github.com/dank666/NeSy-Database" target="_blank" rel="noopener"><span class="lang-en">Data</span><span class="lang-zh">数据</span><span class="lang-de">Daten</span></a>
         </div>
       </div>
-      <!-- END GENERATED: news -->
-    </section>
+    </div>
+  </dialog>
+  <dialog class="sheet" id="sheet-paper-voting" aria-label="When Is Voting Enough? Fusing the Judgements of Large Language Models on Single and Set-Valued Answers">
+    <button class="sheet-close" type="button" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="sheet-scroll">
+      <div class="sheet-paper" id="paper-voting">
+        <p class="tile-label">Information Sciences · <span class="lang-en">Under review</span><span class="lang-zh">审稿中</span><span class="lang-de">In Begutachtung</span></p>
+        <h2 class="sheet-title lang-en">When Is Voting Enough? Fusing the Judgements of Large Language Models on Single and <span class="nobr">Set-Valued</span> Answers</h2>
+        <h2 class="sheet-title lang-zh">何时投票就够了？融合大语言模型在单一答案与集合型答案上的判断</h2>
+        <h2 class="sheet-title lang-de">When Is Voting Enough? Fusing the Judgements of Large Language Models on Single and <span class="nobr">Set-Valued</span> Answers</h2>
+        <p class="paper-authors"><strong>Tejing Wang</strong></p>
+        <p class="sheet-text lang-en">The judgements of several large language models, read as a three-valued formal context: when a vote is enough to fuse them, and what to do when it is not.</p>
+        <p class="sheet-text lang-zh">把多个大语言模型的判断看作一个三值形式背景：什么时候投票就足以融合它们，不够时又该怎么办。</p>
+        <p class="sheet-text lang-de">Die Urteile mehrerer großer Sprachmodelle als dreiwertiger formaler Kontext: wann eine Abstimmung genügt, um sie zusammenzuführen, und was zu tun ist, wenn nicht.</p>
+        <div class="paper-links" role="group" aria-label="Paper links / 论文链接">
+          <a class="pub-btn" href="https://doi.org/10.5281/zenodo.23759875" target="_blank" rel="noopener"><span class="lang-en">Data</span><span class="lang-zh">数据</span><span class="lang-de">Daten</span></a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="sheet" id="sheet-paper-geography" aria-label="Leveraging Large Language Model and Three-Way Concept Analysis for Automated Geography Multiple-Choice Question Answering">
+    <button class="sheet-close" type="button" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="sheet-scroll">
+      <div class="sheet-paper" id="paper-geography">
+        <p class="tile-label">Applied Soft Computing · <span class="lang-en">Under review</span><span class="lang-zh">审稿中</span><span class="lang-de">In Begutachtung</span></p>
+        <h2 class="sheet-title lang-en">Leveraging Large Language Model and <span class="nobr">Three-Way</span> Concept Analysis for Automated Geography <span class="nobr">Multiple-Choice</span> Question Answering</h2>
+        <h2 class="sheet-title lang-zh">融合大语言模型与三支概念分析的地理多选题自动解答</h2>
+        <h2 class="sheet-title lang-de">Leveraging Large Language Model and <span class="nobr">Three-Way</span> Concept Analysis for Automated Geography <span class="nobr">Multiple-Choice</span> Question Answering</h2>
+        <p class="paper-authors"><strong>Tejing Wang</strong>, Yongzheng Li, Fei Hao, Jianjun Qi, Ting Qian</p>
+        <div class="sheet-card card">
+          <p class="lang-en">A large language model supplies the judgements and three-way concept analysis makes the decision, with a dictionary of 7,685 entries built from the national geography curriculum standard as the model’s reference. Because the answer is computed from the judgements, every answer can be traced back to them. On multiple-choice questions it is more accurate than the same models answering directly (80.6–94.0% against 71.0–85.0%).</p>
+          <p class="lang-zh">由大语言模型给出判断，由三支概念分析作出决定；模型判断时参照一部依据《普通高中地理课程标准》构建的词典（7,685 个词条）。答案是从这些判断中计算出来的，因此每个答案都能追溯到它的依据。在多选题上，它比同一模型直接作答更准确（80.6%–94.0%，直接作答为 71.0%–85.0%）。</p>
+          <p class="lang-de">Ein großes Sprachmodell liefert die Urteile, die Drei-Wege-Begriffsanalyse trifft die Entscheidung; als Referenz dient dem Modell ein Wörterbuch mit 7.685 Einträgen, das aus dem nationalen Lehrplan für Geographie aufgebaut wurde. Da die Antwort aus den Urteilen berechnet wird, lässt sich jede Antwort auf sie zurückführen. Bei Mehrfachauswahlfragen ist das System genauer als dieselben Modelle bei direkter Beantwortung (80,6–94,0 % gegenüber 71,0–85,0 %).</p>
+          <figure class="flow">
+            <ol class="flow-steps">
+              <li class="flow-step">
+                <span class="flow-kicker"><span class="lang-en">LLM</span><span class="lang-zh">大语言模型</span><span class="lang-de">LLM</span></span>
+                <span class="flow-title"><span class="lang-en">States the conditions a correct answer must meet</span><span class="lang-zh">写出正确答案须满足的条件</span><span class="lang-de">Nennt die Bedingungen für eine richtige Antwort</span></span>
+              </li>
+              <li class="flow-step">
+                <span class="flow-kicker"><span class="lang-en">LLM + dictionary</span><span class="lang-zh">大语言模型 + 课标词典</span><span class="lang-de">LLM + Wörterbuch</span></span>
+                <span class="flow-title"><span class="lang-en">Judges each option: satisfied, violated or undetermined</span><span class="lang-zh">判断每个选项：满足、违反或无法确定</span><span class="lang-de">Beurteilt jede Option: erfüllt, verletzt oder offen</span></span>
+              </li>
+              <li class="flow-step">
+                <span class="flow-kicker"><span class="lang-en">Formal structure</span><span class="lang-zh">形式结构</span><span class="lang-de">Formale Struktur</span></span>
+                <span class="flow-title"><span class="lang-en">Takes the answer from the three-way concepts</span><span class="lang-zh">从三支概念中得出答案</span><span class="lang-de">Entnimmt die Antwort den Drei-Wege-Begriffen</span></span>
+              </li>
+            </ol>
+            <figcaption><span class="lang-en">The model judges, the formal structure decides. Questions the three-way regions leave open go to a second stage.</span><span class="lang-zh">模型负责判断，形式结构负责决定。三支区域无法确定的题目交给第二阶段处理。</span><span class="lang-de">Das Modell urteilt, die formale Struktur entscheidet. Fragen, die die Drei-Wege-Bereiche offenlassen, gehen in eine zweite Stufe.</span></figcaption>
+          </figure>
+        </div>
+        <div class="paper-links" role="group" aria-label="Paper links / 论文链接">
+          <a class="pub-btn" href="https://github.com/dank666/GeoMCQ-3WCA" target="_blank" rel="noopener"><span class="lang-en">Code</span><span class="lang-zh">代码</span><span class="lang-de">Code</span></a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <!-- END GENERATED: paper-sheets -->
 
-    <section class="section" id="education">
+  <dialog class="sheet" id="sheet-education" aria-label="Education">
+    <button class="sheet-close" type="button" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="sheet-scroll">
+      <section class="section" id="education">
       <div class="section-header">
         <h2 class="section-title"><span class="lang-en">Education</span><span class="lang-zh">教育背景</span><span class="lang-de">Ausbildung</span></h2>
       </div>
@@ -2312,8 +3265,13 @@
         </div>
       </div>
     </section>
+    </div>
+  </dialog>
 
-    <section class="section" id="experience">
+  <dialog class="sheet" id="sheet-experience" aria-label="Experience">
+    <button class="sheet-close" type="button" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="sheet-scroll">
+      <section class="section" id="experience">
       <div class="section-header">
         <h2 class="section-title"><span class="lang-en">Experience</span><span class="lang-zh">科研经历</span><span class="lang-de">Erfahrung</span></h2>
       </div>
@@ -2380,8 +3338,13 @@
         </div>
       </div>
     </section>
-    
-    <section class="section" id="projects">
+    </div>
+  </dialog>
+
+  <dialog class="sheet" id="sheet-projects" aria-label="Projects">
+    <button class="sheet-close" type="button" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="sheet-scroll">
+      <section class="section" id="projects">
       <div class="section-header">
         <h2 class="section-title"><span class="lang-en">Projects</span><span class="lang-zh">项目经历</span><span class="lang-de">Projekte</span></h2>
       </div>
@@ -2442,8 +3405,13 @@
       </div>
       <!-- END GENERATED: projects -->
     </section>
+    </div>
+  </dialog>
 
-    <section class="section" id="skills">
+  <dialog class="sheet" id="sheet-skills" aria-label="Skills">
+    <button class="sheet-close" type="button" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="sheet-scroll">
+      <section class="section" id="skills">
       <div class="section-header">
         <h2 class="section-title"><span class="lang-en">Skills</span><span class="lang-zh">技能</span><span class="lang-de">Kenntnisse</span></h2>
       </div>
@@ -2471,8 +3439,13 @@
         </div>
       </dl>
     </section>
+    </div>
+  </dialog>
 
-    <section class="section" id="awards">
+  <dialog class="sheet" id="sheet-awards" aria-label="Awards">
+    <button class="sheet-close" type="button" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="sheet-scroll">
+      <section class="section" id="awards">
       <div class="section-header">
         <h2 class="section-title"><span class="lang-en">Awards &amp; Honors</span><span class="lang-zh">获奖情况</span><span class="lang-de">Preise &amp; Auszeichnungen</span></h2>
       </div>
@@ -2543,8 +3516,13 @@
       </div>
       <!-- END GENERATED: awards -->
     </section>
+    </div>
+  </dialog>
 
-    <section class="section" id="contact">
+  <dialog class="sheet" id="sheet-contact" aria-label="Contact">
+    <button class="sheet-close" type="button" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="sheet-scroll">
+      <section class="section" id="contact">
       <div class="section-header">
         <h2 class="section-title"><span class="lang-en">Contact</span><span class="lang-zh">联系方式</span><span class="lang-de">Kontakt</span></h2>
       </div>
@@ -2597,55 +3575,8 @@
         </div>
       </div>
     </section>
-
-    <!-- Not a numbered section, and not in the nav: shown by visitors.js only
-         once the map has data (see the .visitors rules in the styles). -->
-    <aside class="visitors" id="visitors" aria-labelledby="visitorsTitle" hidden>
-      <div class="visitors-head">
-        <h2 class="visitors-title" id="visitorsTitle"><span class="lang-en">Visitors</span><span class="lang-zh">访客</span><span class="lang-de">Besuche</span></h2>
-        <p class="visitor-stats">
-          <span>
-            <span class="lang-en">Total visits</span><span class="lang-zh">总访问数</span><span class="lang-de">Besuche insgesamt</span>
-            <strong id="visitorTotal">–</strong>
-          </span>
-          <span>
-            <span class="lang-en">Countries / regions</span><span class="lang-zh">国家或地区数</span><span class="lang-de">Länder / Regionen</span>
-            <strong id="visitorCountries">–</strong>
-          </span>
-        </p>
-      </div>
-      <div class="visitor-canvas" id="visitorCanvas"></div>
-      <p class="visitor-hint">
-        <span class="lang-en">Each dot is a city — bigger and darker means more visits.</span>
-        <span class="lang-zh">每个圆点代表一座城市，圆点越大、颜色越深，访问越多。</span>
-        <span class="lang-de">Jeder Punkt steht für eine Stadt – je größer und dunkler, desto mehr Besuche.</span>
-      </p>
-    </aside>
-
-    <footer class="footer">
-      <p>
-        <span class="lang-en">© 2026 Tejing Wang</span>
-        <span class="lang-zh">© 2026 王特警</span>
-        <span class="lang-de">© 2026 Tejing Wang</span>
-        <a class="footer-star" href="constellation.html" data-i18n-title data-title-en="Constellation" data-title-zh="星座" data-title-de="Konstellation" title="Constellation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.5 5.5 4.5 9.5 10 10-5.5.5-9.5 4.5-10 10-.5-5.5-4.5-9.5-10-10 5.5-.5 9.5-4.5 10-10z"/></svg><span class="sr-only"><span class="lang-en">Constellation</span><span class="lang-zh">星座</span><span class="lang-de">Konstellation</span></span></a>
-      </p>
-      <p>
-        <span class="lang-en">Last updated: <span class="js-updated-en">December 2026</span></span>
-        <span class="lang-zh">最后更新：<span class="js-updated-zh">2026 年 12 月</span></span>
-        <span class="lang-de">Zuletzt aktualisiert: <span class="js-updated-de">Dezember 2026</span></span>
-      </p>
-      <p id="privacyNote">
-        <span class="lang-en">Only anonymous, city-level visit counts are collected — no IP addresses are recorded.</span>
-        <span class="lang-zh">仅统计城市级别的匿名访问次数，不记录 IP 地址。</span>
-        <span class="lang-de">Erfasst werden nur anonyme Besuchszahlen auf Stadtebene – IP-Adressen werden nicht gespeichert.</span>
-      </p>
-      <p id="analyticsNote" hidden>
-        <span class="lang-en">Only anonymous statistics are collected — city-level visit counts, plus page views and referrers via GoatCounter. No cookies, no IP addresses stored, no personal data.</span>
-        <span class="lang-zh">仅收集匿名统计：城市级别的访问次数，以及通过 GoatCounter 统计的页面浏览量和来源。不使用 cookie，不存储 IP 地址，不收集个人信息。</span>
-        <span class="lang-de">Erfasst werden nur anonyme Statistiken – Besuchszahlen auf Stadtebene sowie Seitenaufrufe und Verweisquellen über GoatCounter. Keine Cookies, keine gespeicherten IP-Adressen, keine personenbezogenen Daten.</span>
-      </p>
-    </footer>
-  </main>
+    </div>
+  </dialog>
 
   <button id="backToTop" class="back-to-top" type="button" aria-label="Back to top" title="Back to top">↑</button>
 
@@ -2943,6 +3874,8 @@
   <script src="visitors.js" defer></script>
   <script src="dancing-men.js" defer></script>
   <script src="night-sky.js" defer></script>
+  <script src="lattice-core.js" defer></script>
+  <script src="home.js" defer></script>
   <script src="analytics.js" defer></script>
 </body>
 </html>
