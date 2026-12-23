@@ -1063,6 +1063,27 @@
       margin-top: 12px;
     }
 
+    /* Long prose (About, Research Statement) at a reading measure of about 70
+       characters a line, instead of the full column. */
+    :is(#about, #research) .card > p {
+      max-width: 36em;
+    }
+
+    /* Lead-in: the first words of the Research Statement in small, spaced
+       capitals, as books and magazines open a chapter. Chinese has no
+       capitals: there the words are only set in the medium weight. */
+    .lead-in {
+      font-size: 0.8em;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    [data-lang="zh"] .lead-in {
+      font-size: 1em;
+      letter-spacing: 0;
+    }
+
     /* First paragraph of a card, in any language (they sit in groups of three). */
     .card > p:first-child,
     .card > p.lang-en:first-child + p.lang-zh,
@@ -2105,7 +2126,7 @@
       <div class="list">
         <div class="card">
           <p class="lang-en">
-            My research asks how formal concept analysis can make what large language models know
+            <span class="lead-in">My research asks</span> how formal concept analysis can make what large language models know
             checkable and repairable. Large language models know a great deal, but it is often hard to
             trace how they reach a conclusion. Formal concept analysis reasons transparently, but it
             cannot judge facts by itself. I combine the
@@ -2113,10 +2134,10 @@
             person can inspect what the conclusion rests on.
           </p>
           <p class="lang-zh">
-            我的研究问题是：如何用形式概念分析，让大语言模型的知识可检验、可修正。大语言模型知识丰富，但它的结论往往难以追溯；形式概念分析推理透明，却不能自己判断事实。我把两者结合起来：由模型给出判断，由形式结构得出结论，让人可以检查结论的依据。
+            <span class="lead-in">我的研究问题是</span>：如何用形式概念分析，让大语言模型的知识可检验、可修正。大语言模型知识丰富，但它的结论往往难以追溯；形式概念分析推理透明，却不能自己判断事实。我把两者结合起来：由模型给出判断，由形式结构得出结论，让人可以检查结论的依据。
           </p>
           <p class="lang-de">
-            Meine Forschung fragt, wie die Formale Begriffsanalyse das Wissen großer Sprachmodelle überprüfbar und korrigierbar machen kann. Große Sprachmodelle wissen viel, doch wie sie zu einem Schluss kommen, lässt sich oft kaum nachvollziehen. Die Formale Begriffsanalyse schließt transparent, kann Sachverhalte aber nicht selbst beurteilen. Ich verbinde beides: Das Modell liefert die Urteile, eine formale Struktur zieht den Schluss, und ein Mensch kann nachprüfen, worauf dieser beruht.
+            <span class="lead-in">Meine Forschung fragt</span>, wie die Formale Begriffsanalyse das Wissen großer Sprachmodelle überprüfbar und korrigierbar machen kann. Große Sprachmodelle wissen viel, doch wie sie zu einem Schluss kommen, lässt sich oft kaum nachvollziehen. Die Formale Begriffsanalyse schließt transparent, kann Sachverhalte aber nicht selbst beurteilen. Ich verbinde beides: Das Modell liefert die Urteile, eine formale Struktur zieht den Schluss, und ein Mensch kann nachprüfen, worauf dieser beruht.
           </p>
           <p class="lang-en">
             This question runs through my work on geography question answering with three-way concept
