@@ -16,6 +16,10 @@
 // Newest first. `date` is 'YYYY-MM'; the English and Chinese date labels are
 // derived from it. The first NEWS_VISIBLE items are always shown, the rest sit
 // behind the "Show earlier updates" button.
+//
+// What counts as news: someone else recognised the work (acceptance, talk,
+// admission, award), or there is something readers can open now (preprint,
+// code, demo). Submissions, starting a project or a job, and site changes do not.
 export const NEWS_VISIBLE = 3;
 
 export const news = [
@@ -30,25 +34,9 @@ export const news = [
   {
     date: "2026-09",
     text: {
-      en: "Concluded my undergraduate research assistantship at Xidian University with Prof. Zhihan Lyu.",
-      zh: "结束了在西安电子科技大学吕智涵教授课题组的本科生科研助理工作。",
-      de: "Meine Tätigkeit als studentische Forschungshilfskraft an der Xidian University bei Prof. Zhihan Lyu ist abgeschlossen."
-    }
-  },
-  {
-    date: "2026-03",
-    text: {
-      en: "Started my undergraduate research assistantship at Xidian University, supervised by Prof. Zhihan Lyu.",
-      zh: "开始在西安电子科技大学吕智涵教授课题组担任本科生科研助理。",
-      de: "Beginn meiner Tätigkeit als studentische Forschungshilfskraft an der Xidian University, betreut von Prof. Zhihan Lyu."
-    }
-  },
-  {
-    date: "2025-06",
-    text: {
-      en: "Started work on the automated geography QA system based on LLM and three-way concept analysis, supervised by Prof. Fei Hao.",
-      zh: "在郝飞教授指导下开始进行基于大语言模型与三支概念分析的地理试题自动解答系统的研发工作。",
-      de: "Beginn der Arbeit am automatisierten Frage-Antwort-System für Geographie auf Basis von LLMs und Drei-Wege-Begriffsanalyse, betreut von Prof. Fei Hao."
+      en: "Released an interactive <a href=\"lattice.html\">concept lattice demo</a>: enter a formal context and see its classical and three-way concept lattices drawn live.",
+      zh: "上线交互式<a href=\"lattice.html\">概念格演示</a>：输入一个形式背景，即可实时画出它的经典概念格与三支概念格。",
+      de: "Eine interaktive <a href=\"lattice.html\">Begriffsverband-Demo</a> ist online: Einen formalen Kontext eingeben und seinen klassischen sowie seinen Drei-Wege-Begriffsverband live zeichnen lassen."
     }
   },
 ];

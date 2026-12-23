@@ -3,7 +3,7 @@
 // Sources: Crossref (DOIs, title search, Elsevier PIIs), the arXiv API, and the
 // citation_* meta tags that most publisher and proceedings pages carry.
 //
-// Conventions from README §10.2: link = DOI if there is one, else arXiv;
+// Conventions: link = DOI if there is one, else arXiv;
 // venue = 'arXiv' for preprints; year = the year the work first became public
 // (so a paper on arXiv in 2023 and in a journal in 2024 gets 2023).
 

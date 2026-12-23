@@ -6,11 +6,6 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://dank666.github.io/reading.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://dank666.github.io/lattice.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>

@@ -10,7 +10,7 @@ import vm from 'node:vm';
 // Field order in reading.html. Fields not listed here (should one ever be
 // added by hand) are kept and written after these.
 const ORDER = ['title_en', 'title_zh', 'authors', 'year', 'venue', 'link', 'project', 'topics', 'note_en', 'note_zh', 'note_de'];
-// Always written, even when empty (README §10.2: `link: ''` when there is none).
+// Always written, even when empty (`link: ''` when there is none).
 const REQUIRED = ['title_en', 'authors', 'year', 'venue', 'link', 'project', 'topics'];
 
 const ENTRY_INDENT = '    ';
