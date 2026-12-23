@@ -139,6 +139,15 @@ function renderLinks(links = {}) {
 const IN_PREPARATION = 'in-preparation';
 const MANUSCRIPTS = { en: 'Manuscripts in Preparation', zh: '撰写中的稿件', de: 'Manuskripte in Vorbereitung' };
 
+// Names are written as in the paper, so the line is the same in every language.
+function renderAuthors(authors, i) {
+  if (!Array.isArray(authors) || !authors.length || !authors.every((a) => typeof a === 'string' && a.trim())) {
+    throw new Error(`publications[${i}].authors: expected a list of names, e.g. ["Tejing Wang", "Fei Hao"]`);
+  }
+  const names = authors.map((a) => (a.trim() === data.AUTHOR_SELF ? `<strong>${attr(a.trim())}</strong>` : attr(a.trim())));
+  return `<div class="publication-authors">${names.join(', ')}</div>`;
+}
+
 function renderPublications() {
   const card = (p, i) => {
     need(p.title, `publications[${i}].title`);
@@ -150,6 +159,7 @@ function renderPublications() {
     return [
       '<div class="publication-item pub-card">',
       indent(pair('div', 'publication-title', p.title), 2),
+      p.authors && `  ${renderAuthors(p.authors, i)}`,
       row.length && `  <div class="pub-status-row">\n${indent(row.join('\n'), 4)}\n  </div>`,
       links && indent(links, 2),
       '</div>'

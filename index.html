@@ -66,9 +66,7 @@
       "Reliability of LLM Knowledge",
       "Graph-based Concept Learning",
       "Intelligent Agents",
-      "Explainable AI",
-      "Digital Twins",
-      "Embodied Intelligence"
+      "Explainable AI"
     ],
     "sameAs": [
       "https://github.com/dank666",
@@ -1074,28 +1072,16 @@
       margin-top: 0;
     }
 
-    /* Paragraphs are justified, so the column has a clean right edge as well
-       as a left one. English (and German, treated the same) needs hyphenation (long words only) to do that
-       without wide gaps between words, and on a phone its lines are too short
-       for it even so: there it goes back to a ragged right edge. Chinese
-       justifies well at any width. Lines are filled in order (text-wrap:
-       wrap, not the "pretty" set on p): pulling a word down to keep the last
-       line company would leave the line above it visibly stretched. */
-    :is(.card p:not(.project-tagline, .project-links), .timeline-item p, .contact-open) {
+    /* Chinese paragraphs are justified: a line of characters fills the column
+       evenly at any width. English and German keep a ragged right edge, also
+       on wide screens: justifying them stretches the gaps between words, and
+       on a narrow column the gaps become plainly visible. Lines are filled in
+       order (text-wrap: wrap, not the "pretty" set on p): pulling a character
+       down to keep the last line company would leave the line above it
+       visibly stretched. */
+    [data-lang="zh"] :is(.card p:not(.project-tagline, .project-links), .timeline-item p, .contact-open) {
       text-align: justify;
       text-wrap: wrap;
-      -webkit-hyphens: auto;
-      hyphens: auto;
-      hyphenate-limit-chars: 8 3 3;
-    }
-
-    @media (max-width: 640px) {
-      :is([data-lang="en"], [data-lang="de"]) :is(.card p:not(.project-tagline, .project-links), .timeline-item p, .contact-open) {
-        text-align: start;
-        text-wrap: pretty;
-        -webkit-hyphens: manual;
-        hyphens: manual;
-      }
     }
 
     .contact-value,
@@ -1298,6 +1284,30 @@
 
     .footer p:last-child {
       margin-bottom: 0;
+    }
+
+    /* A small star after the copyright line: the way to the Constellation
+       page, which is not in the navigation. Faint until hovered. */
+    .footer-star {
+      display: inline-flex;
+      vertical-align: -0.2em;
+      margin-left: 0.1em;
+      padding: 4px;
+      color: var(--muted);
+      opacity: 0.55;
+      transition: color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .footer-star svg {
+      width: 0.85em;
+      height: 0.85em;
+      fill: currentColor;
+    }
+
+    .footer-star:hover,
+    .footer-star:focus-visible {
+      color: var(--accent);
+      opacity: 1;
     }
 
     .back-to-top {
@@ -1571,6 +1581,19 @@
 
     .pub-subhead .lang-zh {
       font-size: 0.8rem;
+    }
+
+    /* Authors as in the paper. My own name stands out by colour and a medium
+       weight, not bold: bold would compete with the title above it. */
+    .publication-authors {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .publication-authors strong {
+      color: var(--text);
+      font-weight: 500;
     }
 
     .pub-status-row {
@@ -1960,7 +1983,6 @@
                 <a href="#contact"><span class="lang-en">Contact</span><span class="lang-zh">联系方式</span><span class="lang-de">Kontakt</span></a>
                 <a href="reading.html"><span class="lang-en">Notes</span><span class="lang-zh">笔记</span><span class="lang-de">Notizen</span></a>
                 <a href="lattice.html"><span class="lang-en">Concept Lattice Demo</span><span class="lang-zh">概念格演示</span><span class="lang-de">Begriffsverband-Demo</span></a>
-                <a href="constellation.html"><span class="lang-en">Constellation</span><span class="lang-zh">星座</span><span class="lang-de">Konstellation</span></a>
               </div>
             </div>
           </nav>
@@ -2052,15 +2074,15 @@
             Ich studiere Künstliche Intelligenz an der <a href="https://www.snnu.edu.cn/" target="_blank">Shaanxi Normal University</a> und setze mein Studium dort im forschungsorientierten Masterstudiengang an der <a href="https://ccs.snnu.edu.cn/" target="_blank">Fakultät für Künstliche Intelligenz und Informatik</a> fort, betreut von <a href="https://fhaocs.github.io/" target="_blank">Prof. Fei Hao</a>.
           </p>
           <p class="lang-en">
-            My research interests center on formal concept analysis, neuro-symbolic AI, and the
-            reliability of what large language models know, alongside graph-based concept cognition
-            learning, explainable AI, LLM-empowered education, digital twins, and embodied intelligence.
+            My research focuses on formal concept analysis and neuro-symbolic AI, in particular on how
+            formal concept structures can make what large language models know more reliable and
+            easier to check.
           </p>
           <p class="lang-zh">
-            我的研究兴趣集中在形式概念分析、神经符号人工智能，以及大语言模型知识的可靠性，同时也关注图概念认知学习、可解释人工智能、大语言模型赋能教育、数字孪生与具身智能。
+            我的研究聚焦于形式概念分析与神经符号人工智能，尤其关注如何借助形式化的概念结构，让大语言模型的知识更可靠、更易于检验。
           </p>
           <p class="lang-de">
-            Meine Forschungsinteressen liegen vor allem in der Formalen Begriffsanalyse, der neurosymbolischen KI und der Verlässlichkeit des Wissens großer Sprachmodelle, daneben im graphbasierten kognitiven Begriffslernen, in erklärbarer KI, LLM-gestützter Bildung, digitalen Zwillingen und verkörperter Intelligenz.
+            Meine Forschung konzentriert sich auf die Formale Begriffsanalyse und die neurosymbolische KI, insbesondere darauf, wie formale Begriffsstrukturen das Wissen großer Sprachmodelle verlässlicher und leichter überprüfbar machen können.
           </p>
         </div>
       </div>
@@ -2152,33 +2174,36 @@
           <div class="publication-title lang-en">Neuro-Symbolic Agentic AI: A Survey on Planning, Memory, and Verification</div>
           <div class="publication-title lang-zh">神经符号智能体：规划、记忆与验证综述</div>
           <div class="publication-title lang-de">Neuro-Symbolic Agentic AI: A Survey on Planning, Memory, and Verification</div>
+          <div class="publication-authors"><strong>Tejing Wang</strong>, Fei Hao</div>
           <div class="pub-status-row">
             <span class="status-pill status-under-review"><span class="lang-en">Under Review</span><span class="lang-zh">审稿中</span><span class="lang-de">In Begutachtung</span></span>
-            <span class="publication-meta lang-en">First author · <em>ACM Computing Surveys</em></span>
-            <span class="publication-meta lang-zh">第一作者 · <em>ACM Computing Surveys</em></span>
-            <span class="publication-meta lang-de">Erstautorschaft · <em>ACM Computing Surveys</em></span>
+            <span class="publication-meta lang-en"><em>ACM Computing Surveys</em></span>
+            <span class="publication-meta lang-zh"><em>ACM Computing Surveys</em></span>
+            <span class="publication-meta lang-de"><em>ACM Computing Surveys</em></span>
           </div>
         </div>
         <div class="publication-item pub-card">
           <div class="publication-title lang-en">When Is Voting Enough? Fusing the Judgements of Large Language Models on Single and Set-Valued Answers</div>
           <div class="publication-title lang-zh">何时投票就够了？融合大语言模型在单一答案与集合型答案上的判断</div>
           <div class="publication-title lang-de">When Is Voting Enough? Fusing the Judgements of Large Language Models on Single and Set-Valued Answers</div>
+          <div class="publication-authors"><strong>Tejing Wang</strong></div>
           <div class="pub-status-row">
             <span class="status-pill status-under-review"><span class="lang-en">Under Review</span><span class="lang-zh">审稿中</span><span class="lang-de">In Begutachtung</span></span>
-            <span class="publication-meta lang-en">Sole author · <em>Information Sciences</em></span>
-            <span class="publication-meta lang-zh">独立作者 · <em>Information Sciences</em></span>
-            <span class="publication-meta lang-de">Alleinautorschaft · <em>Information Sciences</em></span>
+            <span class="publication-meta lang-en"><em>Information Sciences</em></span>
+            <span class="publication-meta lang-zh"><em>Information Sciences</em></span>
+            <span class="publication-meta lang-de"><em>Information Sciences</em></span>
           </div>
         </div>
         <div class="publication-item pub-card">
           <div class="publication-title lang-en">Leveraging Large Language Model and Three-Way Concept Analysis for Automated Geography Multiple-Choice Question Answering</div>
           <div class="publication-title lang-zh">融合大语言模型与三支概念分析的地理多选题自动解答</div>
           <div class="publication-title lang-de">Leveraging Large Language Model and Three-Way Concept Analysis for Automated Geography Multiple-Choice Question Answering</div>
+          <div class="publication-authors"><strong>Tejing Wang</strong>, Yongzheng Li, Fei Hao, Jianjun Qi, Ting Qian</div>
           <div class="pub-status-row">
             <span class="status-pill status-under-review"><span class="lang-en">Under Review</span><span class="lang-zh">审稿中</span><span class="lang-de">In Begutachtung</span></span>
-            <span class="publication-meta lang-en">First author · <em>Applied Soft Computing</em></span>
-            <span class="publication-meta lang-zh">第一作者 · <em>Applied Soft Computing</em></span>
-            <span class="publication-meta lang-de">Erstautorschaft · <em>Applied Soft Computing</em></span>
+            <span class="publication-meta lang-en"><em>Applied Soft Computing</em></span>
+            <span class="publication-meta lang-zh"><em>Applied Soft Computing</em></span>
+            <span class="publication-meta lang-de"><em>Applied Soft Computing</em></span>
           </div>
         </div>
         <span class="sr-only" id="bibStatus" role="status" aria-live="polite"></span>
@@ -2194,22 +2219,6 @@
       <!-- BEGIN GENERATED: news — edit data/content.mjs, then run "node tools/build.mjs" -->
       <div class="timeline">
         <div class="timeline-item">
-          <div class="timeline-meta lang-en"><span>Nov 2026</span></div>
-          <div class="timeline-meta lang-zh"><span>2026 年 11 月</span></div>
-          <div class="timeline-meta lang-de"><span>Nov. 2026</span></div>
-          <p class="lang-en">Submitted my first-author survey on planning, memory, and verification in neuro-symbolic agentic AI to <em>ACM Computing Surveys</em>.</p>
-          <p class="lang-zh">以第一作者身份将神经符号智能体综述投稿至 <em>ACM Computing Surveys</em>。</p>
-          <p class="lang-de">Meinen Übersichtsartikel in Erstautorschaft zu Planung, Gedächtnis und Verifikation in der neurosymbolischen agentischen KI bei <em>ACM Computing Surveys</em> eingereicht.</p>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-meta lang-en"><span>Oct 2026</span></div>
-          <div class="timeline-meta lang-zh"><span>2026 年 10 月</span></div>
-          <div class="timeline-meta lang-de"><span>Okt. 2026</span></div>
-          <p class="lang-en">Submitted my sole-author paper on fusing the judgements of large language models to <em>Information Sciences</em>.</p>
-          <p class="lang-zh">以独立作者身份将关于融合大语言模型判断的论文投稿至 <em>Information Sciences</em>。</p>
-          <p class="lang-de">Meinen in Alleinautorschaft verfassten Artikel über die Zusammenführung der Urteile großer Sprachmodelle bei <em>Information Sciences</em> eingereicht.</p>
-        </div>
-        <div class="timeline-item">
           <div class="timeline-meta lang-en"><span>Sep 2026</span></div>
           <div class="timeline-meta lang-zh"><span>2026 年 9 月</span></div>
           <div class="timeline-meta lang-de"><span>Sept. 2026</span></div>
@@ -2217,31 +2226,23 @@
           <p class="lang-zh">获得陕西师范大学学术型硕士录取资格，2027 年 9 月入学，导师为郝飞教授。</p>
           <p class="lang-de">Zulassung zum forschungsorientierten Masterstudiengang an der Shaanxi Normal University (Beginn: Sept. 2027), betreut von Prof. Fei Hao.</p>
         </div>
+        <div class="timeline-item">
+          <div class="timeline-meta lang-en"><span>Sep 2026</span></div>
+          <div class="timeline-meta lang-zh"><span>2026 年 9 月</span></div>
+          <div class="timeline-meta lang-de"><span>Sept. 2026</span></div>
+          <p class="lang-en">Concluded my undergraduate research assistantship at Xidian University with Prof. Zhihan Lyu.</p>
+          <p class="lang-zh">结束了在西安电子科技大学吕智涵教授课题组的本科生科研助理工作。</p>
+          <p class="lang-de">Meine Tätigkeit als studentische Forschungshilfskraft an der Xidian University bei Prof. Zhihan Lyu ist abgeschlossen.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-meta lang-en"><span>Mar 2026</span></div>
+          <div class="timeline-meta lang-zh"><span>2026 年 3 月</span></div>
+          <div class="timeline-meta lang-de"><span>März 2026</span></div>
+          <p class="lang-en">Started my undergraduate research assistantship at Xidian University, supervised by Prof. Zhihan Lyu.</p>
+          <p class="lang-zh">开始在西安电子科技大学吕智涵教授课题组担任本科生科研助理。</p>
+          <p class="lang-de">Beginn meiner Tätigkeit als studentische Forschungshilfskraft an der Xidian University, betreut von Prof. Zhihan Lyu.</p>
+        </div>
         <div class="timeline-more" id="newsMore" hidden>
-          <div class="timeline-item">
-            <div class="timeline-meta lang-en"><span>Sep 2026</span></div>
-            <div class="timeline-meta lang-zh"><span>2026 年 9 月</span></div>
-            <div class="timeline-meta lang-de"><span>Sept. 2026</span></div>
-            <p class="lang-en">Concluded my undergraduate research assistantship at Xidian University with Prof. Zhihan Lyu.</p>
-            <p class="lang-zh">结束了在西安电子科技大学吕智涵教授课题组的本科生科研助理工作。</p>
-            <p class="lang-de">Meine Tätigkeit als studentische Forschungshilfskraft an der Xidian University bei Prof. Zhihan Lyu ist abgeschlossen.</p>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-meta lang-en"><span>Mar 2026</span></div>
-            <div class="timeline-meta lang-zh"><span>2026 年 3 月</span></div>
-            <div class="timeline-meta lang-de"><span>März 2026</span></div>
-            <p class="lang-en">Started my undergraduate research assistantship at Xidian University, supervised by Prof. Zhihan Lyu.</p>
-            <p class="lang-zh">开始在西安电子科技大学吕智涵教授课题组担任本科生科研助理。</p>
-            <p class="lang-de">Beginn meiner Tätigkeit als studentische Forschungshilfskraft an der Xidian University, betreut von Prof. Zhihan Lyu.</p>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-meta lang-en"><span>Jan 2026</span></div>
-            <div class="timeline-meta lang-zh"><span>2026 年 1 月</span></div>
-            <div class="timeline-meta lang-de"><span>Jan. 2026</span></div>
-            <p class="lang-en">Submitted my first-author paper on automated geography QA system based on LLM and three-way concept analysis to <em>Applied Soft Computing</em>.</p>
-            <p class="lang-zh">以第一作者身份将基于大语言模型与三支概念分析的地理试题自动解答系统的论文投稿至 <em>Applied Soft Computing</em>。</p>
-            <p class="lang-de">Meinen Artikel in Erstautorschaft über ein automatisiertes Frage-Antwort-System für Geographie auf Basis von LLMs und Drei-Wege-Begriffsanalyse bei <em>Applied Soft Computing</em> eingereicht.</p>
-          </div>
           <div class="timeline-item">
             <div class="timeline-meta lang-en"><span>Jun 2025</span></div>
             <div class="timeline-meta lang-zh"><span>2025 年 6 月</span></div>
@@ -2443,11 +2444,7 @@
         </div>
         <div class="skill-row">
           <dt><span class="lang-en">Languages</span><span class="lang-zh">语言</span><span class="lang-de">Sprachen</span></dt>
-          <dd><span class="lang-en">Mandarin Chinese (native); English — working proficiency</span><span class="lang-zh">中文（母语）；英语——可用于科研阅读与写作</span><span class="lang-de">Chinesisch (Mandarin, Muttersprache); Englisch – gute Arbeitskenntnisse</span></dd>
-        </div>
-        <div class="skill-row">
-          <dt><span class="lang-en">LLM tools</span><span class="lang-zh">大模型工具</span><span class="lang-de">LLM-Werkzeuge</span></dt>
-          <dd><span class="lang-en">ChatGPT, Claude, Codex for coding and writing</span><span class="lang-zh">ChatGPT、Claude、Codex，用于编程与写作</span><span class="lang-de">ChatGPT, Claude, Codex zum Programmieren und Schreiben</span></dd>
+          <dd><span class="lang-en">Mandarin Chinese (native); English — working proficiency; German — beginner</span><span class="lang-zh">中文（母语）；英语——可用于科研阅读与写作；德语——初级</span><span class="lang-de">Chinesisch (Mandarin, Muttersprache); Englisch – gute Arbeitskenntnisse; Deutsch – Grundkenntnisse</span></dd>
         </div>
       </dl>
     </section>
@@ -2607,6 +2604,7 @@
         <span class="lang-en">© 2026 Tejing Wang</span>
         <span class="lang-zh">© 2026 王特警</span>
         <span class="lang-de">© 2026 Tejing Wang</span>
+        <a class="footer-star" href="constellation.html" data-i18n-title data-title-en="Constellation" data-title-zh="星座" data-title-de="Konstellation" title="Constellation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.5 5.5 4.5 9.5 10 10-5.5.5-9.5 4.5-10 10-.5-5.5-4.5-9.5-10-10 5.5-.5 9.5-4.5 10-10z"/></svg><span class="sr-only"><span class="lang-en">Constellation</span><span class="lang-zh">星座</span><span class="lang-de">Konstellation</span></span></a>
       </p>
       <p>
         <span class="lang-en">Last updated: <span class="js-updated-en">December 2026</span></span>
@@ -2634,6 +2632,7 @@
     var btns = document.querySelectorAll('.lang-btn');
 
     var i18nEls = document.querySelectorAll('[data-i18n]');
+    var i18nTitles = document.querySelectorAll('[data-i18n-title]');
 
     function apply(lang) {
       document.documentElement.setAttribute('data-lang', lang);
@@ -2644,6 +2643,9 @@
       i18nEls.forEach(function (el) {
         var text = el.getAttribute('data-lang-' + lang) || el.dataset.langEn;
         if (text) el.textContent = text;
+      });
+      i18nTitles.forEach(function (el) {
+        el.title = el.getAttribute('data-title-' + lang) || el.dataset.titleEn;
       });
       try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
     }

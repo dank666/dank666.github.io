@@ -20,22 +20,6 @@ export const NEWS_VISIBLE = 3;
 
 export const news = [
   {
-    date: "2026-11",
-    text: {
-      en: "Submitted my first-author survey on planning, memory, and verification in neuro-symbolic agentic AI to <em>ACM Computing Surveys</em>.",
-      zh: "以第一作者身份将神经符号智能体综述投稿至 <em>ACM Computing Surveys</em>。",
-      de: "Meinen Übersichtsartikel in Erstautorschaft zu Planung, Gedächtnis und Verifikation in der neurosymbolischen agentischen KI bei <em>ACM Computing Surveys</em> eingereicht."
-    }
-  },
-  {
-    date: "2026-10",
-    text: {
-      en: "Submitted my sole-author paper on fusing the judgements of large language models to <em>Information Sciences</em>.",
-      zh: "以独立作者身份将关于融合大语言模型判断的论文投稿至 <em>Information Sciences</em>。",
-      de: "Meinen in Alleinautorschaft verfassten Artikel über die Zusammenführung der Urteile großer Sprachmodelle bei <em>Information Sciences</em> eingereicht."
-    }
-  },
-  {
     date: "2026-09",
     text: {
       en: "Admitted to the academic master’s program at Shaanxi Normal University (starting Sep 2027), advised by Prof. Fei Hao.",
@@ -60,14 +44,6 @@ export const news = [
     }
   },
   {
-    date: "2026-01",
-    text: {
-      en: "Submitted my first-author paper on automated geography QA system based on LLM and three-way concept analysis to <em>Applied Soft Computing</em>.",
-      zh: "以第一作者身份将基于大语言模型与三支概念分析的地理试题自动解答系统的论文投稿至 <em>Applied Soft Computing</em>。",
-      de: "Meinen Artikel in Erstautorschaft über ein automatisiertes Frage-Antwort-System für Geographie auf Basis von LLMs und Drei-Wege-Begriffsanalyse bei <em>Applied Soft Computing</em> eingereicht."
-    }
-  },
-  {
     date: "2025-06",
     text: {
       en: "Started work on the automated geography QA system based on LLM and three-way concept analysis, supervised by Prof. Fei Hao.",
@@ -83,7 +59,9 @@ export const news = [
 // Papers that are 'in-preparation' are not part of the main list: the build
 // puts them below it, under their own small heading "Manuscripts in
 // Preparation" (wherever they sit in this array).
-// `meta` (optional) is the short line next to the status, e.g. role and venue.
+// `authors` (optional) lists everyone in the order of the paper, written as in
+// the paper (the same on every language page). AUTHOR_SELF is shown in bold.
+// `meta` (optional) is the short line next to the status, usually the venue.
 // Wrap the journal or conference name in <em>…</em> (see the top of this file).
 //
 // `links` holds the buttons under each card. Fill them in once the paper is out:
@@ -92,6 +70,7 @@ export const news = [
 // Only the links you have filled in are shown. Set SHOW_PLACEHOLDER_LINKS to
 // true to show the empty ones too, as quiet "coming soon" placeholders.
 export const SHOW_PLACEHOLDER_LINKS = false;
+export const AUTHOR_SELF = "Tejing Wang";
 
 export const publications = [
   {
@@ -101,10 +80,11 @@ export const publications = [
       zh: "神经符号智能体：规划、记忆与验证综述",
       de: "Neuro-Symbolic Agentic AI: A Survey on Planning, Memory, and Verification"
     },
+    authors: ["Tejing Wang", "Fei Hao"],
     meta: {
-      en: "First author · <em>ACM Computing Surveys</em>",
-      zh: "第一作者 · <em>ACM Computing Surveys</em>",
-      de: "Erstautorschaft · <em>ACM Computing Surveys</em>"
+      en: "<em>ACM Computing Surveys</em>",
+      zh: "<em>ACM Computing Surveys</em>",
+      de: "<em>ACM Computing Surveys</em>"
     },
     links: { pdf: "", arxiv: "", code: "", bibtex: "" }
   },
@@ -115,10 +95,11 @@ export const publications = [
       zh: "何时投票就够了？融合大语言模型在单一答案与集合型答案上的判断",
       de: "When Is Voting Enough? Fusing the Judgements of Large Language Models on Single and Set-Valued Answers"
     },
+    authors: ["Tejing Wang"],
     meta: {
-      en: "Sole author · <em>Information Sciences</em>",
-      zh: "独立作者 · <em>Information Sciences</em>",
-      de: "Alleinautorschaft · <em>Information Sciences</em>"
+      en: "<em>Information Sciences</em>",
+      zh: "<em>Information Sciences</em>",
+      de: "<em>Information Sciences</em>"
     },
     links: { pdf: "", arxiv: "", code: "", bibtex: "" }
   },
@@ -129,10 +110,11 @@ export const publications = [
       zh: "融合大语言模型与三支概念分析的地理多选题自动解答",
       de: "Leveraging Large Language Model and Three-Way Concept Analysis for Automated Geography Multiple-Choice Question Answering"
     },
+    authors: ["Tejing Wang", "Yongzheng Li", "Fei Hao", "Jianjun Qi", "Ting Qian"],
     meta: {
-      en: "First author · <em>Applied Soft Computing</em>",
-      zh: "第一作者 · <em>Applied Soft Computing</em>",
-      de: "Erstautorschaft · <em>Applied Soft Computing</em>"
+      en: "<em>Applied Soft Computing</em>",
+      zh: "<em>Applied Soft Computing</em>",
+      de: "<em>Applied Soft Computing</em>"
     },
     links: { pdf: "", arxiv: "", code: "", bibtex: "" }
   },
