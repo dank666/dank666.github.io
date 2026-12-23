@@ -156,13 +156,14 @@ function renderPublications() {
     if (!status) throw new Error(`publications[${i}].status: expected one of ${Object.keys(STATUS).join(', ')}, got ${JSON.stringify(p.status)}`);
     const row = p.status === IN_PREPARATION ? [] : [`<span class="status-pill status-${p.status}">${spans(status)}</span>`];
     if (p.meta) row.push(pair('span', 'publication-meta', need(p.meta, `publications[${i}].meta`)));
+    // The buttons sit at the right end of the status row, not on a row of their own.
     const links = renderLinks(p.links);
+    if (links) row.push(links);
     return [
       '<div class="publication-item pub-card">',
       indent(pair('div', 'publication-title', p.title), 2),
       p.authors && `  ${renderAuthors(p.authors, i)}`,
       row.length && `  <div class="pub-status-row">\n${indent(row.join('\n'), 4)}\n  </div>`,
-      links && indent(links, 2),
       '</div>'
     ].filter(Boolean).join('\n');
   };

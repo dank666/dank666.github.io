@@ -1565,9 +1565,13 @@
     }
 
     /* Publications as cards */
+    #publications .list {
+      gap: 12px;
+    }
+
     .publication-item.pub-card,
     .publication-item.pub-card:last-child {
-      padding: 16px 18px;
+      padding: 14px 18px;
       background: var(--bg);
       border: 1px solid var(--line);
       border-radius: var(--radius);
@@ -1592,7 +1596,7 @@
     /* Authors as in the paper. My own name stands out by colour and a medium
        weight, not bold: bold would compete with the title above it. */
     .publication-authors {
-      margin-top: 4px;
+      margin-top: 2px;
       color: var(--muted);
       font-size: 0.96rem;
     }
@@ -1607,7 +1611,7 @@
       flex-wrap: wrap;
       align-items: baseline;
       gap: 6px 12px;
-      margin-top: 8px;
+      margin-top: 6px;
     }
 
     .pub-status-row .publication-meta {
@@ -1639,11 +1643,13 @@
       color: var(--text);
     }
 
+    /* At the right end of the status row; on a narrow screen it wraps below
+       and stays on the right. */
     .pub-links {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 12px;
+      margin-left: auto;
     }
 
     .pub-btn {
@@ -2162,9 +2168,9 @@
             <span class="publication-meta lang-en"><em>ACM Computing Surveys</em></span>
             <span class="publication-meta lang-zh"><em>ACM Computing Surveys</em></span>
             <span class="publication-meta lang-de"><em>ACM Computing Surveys</em></span>
-          </div>
-          <div class="pub-links" role="group" aria-label="Paper links / 论文链接">
-            <a class="pub-btn" href="https://github.com/dank666/NeSy-Database" target="_blank" rel="noopener"><span class="lang-en">Data</span><span class="lang-zh">数据</span><span class="lang-de">Daten</span></a>
+            <div class="pub-links" role="group" aria-label="Paper links / 论文链接">
+              <a class="pub-btn" href="https://github.com/dank666/NeSy-Database" target="_blank" rel="noopener"><span class="lang-en">Data</span><span class="lang-zh">数据</span><span class="lang-de">Daten</span></a>
+            </div>
           </div>
         </div>
         <div class="publication-item pub-card">
@@ -2177,9 +2183,9 @@
             <span class="publication-meta lang-en"><em>Information Sciences</em></span>
             <span class="publication-meta lang-zh"><em>Information Sciences</em></span>
             <span class="publication-meta lang-de"><em>Information Sciences</em></span>
-          </div>
-          <div class="pub-links" role="group" aria-label="Paper links / 论文链接">
-            <a class="pub-btn" href="https://doi.org/10.5281/zenodo.23759875" target="_blank" rel="noopener"><span class="lang-en">Data</span><span class="lang-zh">数据</span><span class="lang-de">Daten</span></a>
+            <div class="pub-links" role="group" aria-label="Paper links / 论文链接">
+              <a class="pub-btn" href="https://doi.org/10.5281/zenodo.23759875" target="_blank" rel="noopener"><span class="lang-en">Data</span><span class="lang-zh">数据</span><span class="lang-de">Daten</span></a>
+            </div>
           </div>
         </div>
         <div class="publication-item pub-card">
@@ -2192,9 +2198,9 @@
             <span class="publication-meta lang-en"><em>Applied Soft Computing</em></span>
             <span class="publication-meta lang-zh"><em>Applied Soft Computing</em></span>
             <span class="publication-meta lang-de"><em>Applied Soft Computing</em></span>
-          </div>
-          <div class="pub-links" role="group" aria-label="Paper links / 论文链接">
-            <a class="pub-btn" href="https://github.com/dank666/GeoMCQ-3WCA" target="_blank" rel="noopener"><span class="lang-en">Code</span><span class="lang-zh">代码</span><span class="lang-de">Code</span></a>
+            <div class="pub-links" role="group" aria-label="Paper links / 论文链接">
+              <a class="pub-btn" href="https://github.com/dank666/GeoMCQ-3WCA" target="_blank" rel="noopener"><span class="lang-en">Code</span><span class="lang-zh">代码</span><span class="lang-de">Code</span></a>
+            </div>
           </div>
         </div>
         <span class="sr-only" id="bibStatus" role="status" aria-live="polite"></span>
@@ -2365,9 +2371,6 @@
           <h3 class="lang-en">Geography Question Answering with LLMs and Three-Way Concept Analysis</h3>
           <h3 class="lang-zh">基于大语言模型与三支概念分析的地理试题自动解答系统</h3>
           <h3 class="lang-de">Beantwortung von Geographiefragen mit großen Sprachmodellen und Drei-Wege-Begriffsanalyse</h3>
-          <p class="project-tagline lang-en">Research assistantship at Shaanxi Normal University · since Jun 2025</p>
-          <p class="project-tagline lang-zh">陕西师范大学科研助理 · 2025 年 6 月起</p>
-          <p class="project-tagline lang-de">Forschungshilfskraft an der Shaanxi Normal University · seit Juni 2025</p>
           <p class="lang-en">A large language model supplies the judgements and three-way concept analysis makes the decision, with a dictionary of 7,685 entries built from the national geography curriculum standard as the model’s reference. Because the answer is computed from the judgements, every answer can be traced back to them. On multiple-choice questions it is more accurate than the same models answering directly (80.6–94.0% against 71.0–85.0%).</p>
           <p class="lang-zh">由大语言模型给出判断，由三支概念分析作出决定；模型判断时参照一部依据《普通高中地理课程标准》构建的词典（7,685 个词条）。答案是从这些判断中计算出来的，因此每个答案都能追溯到它的依据。在多选题上，它比同一模型直接作答更准确（80.6%–94.0%，直接作答为 71.0%–85.0%）。</p>
           <p class="lang-de">Ein großes Sprachmodell liefert die Urteile, die Drei-Wege-Begriffsanalyse trifft die Entscheidung; als Referenz dient dem Modell ein Wörterbuch mit 7.685 Einträgen, das aus dem nationalen Lehrplan für Geographie aufgebaut wurde. Da die Antwort aus den Urteilen berechnet wird, lässt sich jede Antwort auf sie zurückführen. Bei Mehrfachauswahlfragen ist das System genauer als dieselben Modelle bei direkter Beantwortung (80,6–94,0 % gegenüber 71,0–85,0 %).</p>
