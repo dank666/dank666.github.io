@@ -85,23 +85,26 @@
   // "Living beings and water" (Ganter & Wille), the demo's classic example:
   // pointing at a concept lights up everything above and below it.
   var box = document.getElementById('miniLattice');
-  var L = window.LatticeCore;
-  if (!box || !L) return;
+  if (!box) return;
 
-  var ROWS = [[0, 1, 6], [0, 1, 6, 7], [0, 1, 2, 6, 7], [0, 2, 6, 7, 8], [0, 1, 3, 5], [0, 1, 2, 3, 5], [0, 2, 3, 4], [0, 2, 3, 5]];
-  var N_ATTRS = 9;
-  var inc = ROWS.map(function (r) {
-    var row = [];
-    for (var m = 0; m < N_ATTRS; m++) row.push(r.indexOf(m) >= 0);
-    return row;
-  });
-  var res = L.analyze(inc, ROWS.length, N_ATTRS, 'classical');
-  var lay = L.layout(res);
-  var n = res.nodes.length;
+  // The lattice is always the same, so it was laid out once with
+  // lattice-core.js and is stored here: the home page loads no lattice code.
+  // Context (objects as their attributes, 9 attributes):
+  //   [0,1,6] [0,1,6,7] [0,1,2,6,7] [0,2,6,7,8] [0,1,3,5] [0,1,2,3,5] [0,2,3,4] [0,2,3,5]
+  // To redo it: LatticeCore.layout(LatticeCore.analyze(table, 8, 9, 'classical')).
+  // LEVEL: row of each concept, 0 at the top. X: across, 0 to 1 (times SPAN).
+  // COVERS: [lower, upper] pairs of neighbouring concepts.
+  var LEVELS = 6, SPAN = 5;
+  var LEVEL = [5, 4, 4, 4, 3, 3, 3, 2, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1, 0];
+  var X = [0.5, 0.7, 0.5, 0.3, 0.5, 0.9, 0.7, 0.5, 0.3, 0.1, 0.9, 0.7, 0.1, 0.3, 0.8, 0.2, 0.6, 0.4, 0.5];
+  var COVERS = [[0, 1], [0, 2], [0, 3], [0, 4], [1, 5], [1, 6], [1, 7], [2, 6], [3, 7], [3, 8], [3, 9], [4, 13], [5, 10],
+    [5, 11], [6, 11], [6, 17], [7, 16], [7, 17], [8, 12], [8, 16], [9, 12], [9, 13], [10, 14], [10, 16], [11, 14],
+    [12, 15], [13, 15], [13, 17], [14, 18], [15, 18], [16, 18], [17, 18]];
+  var n = LEVEL.length;
 
   var up = [], down = [], i;
   for (i = 0; i < n; i++) { up.push([]); down.push([]); }
-  res.covers.forEach(function (c) { up[c[0]].push(c[1]); down[c[1]].push(c[0]); });
+  COVERS.forEach(function (c) { up[c[0]].push(c[1]); down[c[1]].push(c[0]); });
   function reach(start, adj) {
     var seen = {}, stack = [start];
     while (stack.length) {
@@ -130,13 +133,13 @@
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     edges = []; nodes = [];
     svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
-    var pad = 6, levels = lay.levels.length;
-    var rowH = (h - 2 * pad) / Math.max(1, levels - 1);
-    var colW = Math.min(rowH * 1.9, (w - 2 * pad) / Math.max(1, lay.span));
-    function px(k) { return w / 2 + (lay.x[k] * lay.span - lay.span / 2) * colW; }
-    function py(k) { return pad + lay.level[k] * rowH; }
+    var pad = 6;
+    var rowH = (h - 2 * pad) / (LEVELS - 1);
+    var colW = Math.min(rowH * 1.9, (w - 2 * pad) / SPAN);
+    function px(k) { return w / 2 + (X[k] * SPAN - SPAN / 2) * colW; }
+    function py(k) { return pad + LEVEL[k] * rowH; }
     var gE = el('g', {}, svg), gN = el('g', {}, svg);
-    res.covers.forEach(function (c) {
+    COVERS.forEach(function (c) {
       edges.push({ a: c[0], b: c[1], el: el('line', { class: 'mini-edge', x1: px(c[0]), y1: py(c[0]), x2: px(c[1]), y2: py(c[1]) }, gE) });
     });
     for (var k = 0; k < n; k++) {

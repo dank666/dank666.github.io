@@ -1,12 +1,12 @@
 /* Visitor map: records one anonymous visit per browser per day and draws
    the aggregated city-level stats on a world map.
 
-   Everything here fails silently. The Visitors block is hidden in the HTML
-   and is only revealed once the stats have arrived and the map can be drawn:
-   if the Worker is unreachable (e.g. from mainland China, where *.workers.dev
-   is generally blocked), has no visits yet, the libraries don't load, or
-   anything else goes wrong, the block stays hidden and the rest of the page
-   is untouched. */
+   Everything here fails silently. The page keeps the map's place from the
+   first paint (an empty frame of the map's height, see the CSS), so nothing
+   below it moves when the map is drawn. If the Worker is unreachable (e.g.
+   from mainland China, where *.workers.dev is generally blocked), has no
+   visits yet, the libraries don't load, or anything else goes wrong, the
+   block is hidden again and the rest of the page is untouched. */
 (function () {
   'use strict';
 
@@ -26,6 +26,7 @@
   var root = document.getElementById('visitors');
   var canvas = document.getElementById('visitorCanvas');
   if (!root || !canvas) return;
+  if (!API_BASE) { root.hidden = true; return; }
 
   var state = { topo: null, stats: null, width: 0 };
 
@@ -286,9 +287,13 @@
 
     svg.addEventListener('click', hideTip);
 
+    // The first drawing fades in over the empty frame; later ones (resize,
+    // language) just replace it.
+    if (!canvas.classList.contains('is-drawn')) svg.setAttribute('class', 'is-new');
     canvas.textContent = '';
     canvas.appendChild(svg);
     canvas.appendChild(tip);
+    canvas.classList.add('is-drawn');
   }
 
   function showStats(stats) {
@@ -313,7 +318,6 @@
   function start() {
     if (started) return;
     started = true;
-    if (!API_BASE) return;
 
     // Wait for our own hit (if any) so it shows up in the numbers below, but
     // not for long: on a network that can't reach the Worker the hit would
@@ -322,32 +326,34 @@
     var stats = hitSettled.then(function () { return fetchJSON(API_BASE + '/stats'); }).then(normalize);
     Promise.all([stats, loadLibs()])
       .then(function (r) {
-        if (!r[0]) return;
+        if (!r[0]) { root.hidden = true; return; }
         state.stats = r[0];
         state.topo = r[1];
         showStats(state.stats);
-        // Unhide first: the map is sized from the canvas's laid-out width.
-        root.hidden = false;
         render();
       })
-      .catch(function () {});
+      .catch(function () { root.hidden = true; });
   }
 
   var hit = recordHit();
 
-  // Load lazily, once the reader is getting near. A hidden block is never
-  // "in view", so the footer right below it is watched in its place.
-  var marker = document.querySelector('.footer');
-  if (marker && 'IntersectionObserver' in window) {
+  // Load lazily, once the reader is getting near, and never before the page
+  // itself has finished loading, so the map's data (about 60 KB) does not
+  // compete with the first screen.
+  function startAfterLoad() {
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
+  }
+  if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       if (entries.some(function (e) { return e.isIntersecting; })) {
         io.disconnect();
-        start();
+        startAfterLoad();
       }
-    }, { rootMargin: '400px 0px' });
-    io.observe(marker);
+    }, { rootMargin: '600px 0px' });
+    io.observe(root);
   } else {
-    start();
+    startAfterLoad();
   }
 
   // Redraw on width changes and on EN/中 switch (tooltip text and country
