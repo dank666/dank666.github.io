@@ -1244,6 +1244,14 @@
       .project-gallery {
         grid-template-columns: 1fr;
       }
+
+      /* Institution and date no longer fit side by side in every row, and a
+         row that wraps on its own looks out of line with the others: stack
+         them in all rows instead. */
+      .timeline-meta {
+        flex-direction: column;
+        gap: 2px;
+      }
     }
 
     .lightbox-overlay {
@@ -2071,15 +2079,13 @@
             Ich studiere Künstliche Intelligenz an der <a href="https://www.snnu.edu.cn/" target="_blank">Shaanxi Normal University</a> und setze mein Studium dort im forschungsorientierten Masterstudiengang an der <a href="https://ccs.snnu.edu.cn/" target="_blank">Fakultät für Künstliche Intelligenz und Informatik</a> fort, betreut von <a href="https://fhaocs.github.io/" target="_blank">Prof. Fei Hao</a>.
           </p>
           <p class="lang-en">
-            My research focuses on formal concept analysis and neuro-symbolic AI, in particular on how
-            formal concept structures can make what large language models know more reliable and
-            easier to check.
+            I work on formal concept analysis and neuro-symbolic AI.
           </p>
           <p class="lang-zh">
-            我的研究聚焦于形式概念分析与神经符号人工智能，尤其关注如何借助形式化的概念结构，让大语言模型的知识更可靠、更易于检验。
+            我的研究方向是形式概念分析与神经符号人工智能。
           </p>
           <p class="lang-de">
-            Meine Forschung konzentriert sich auf die Formale Begriffsanalyse und die neurosymbolische KI, insbesondere darauf, wie formale Begriffsstrukturen das Wissen großer Sprachmodelle verlässlicher und leichter überprüfbar machen können.
+            Ich forsche zur Formalen Begriffsanalyse und zur neurosymbolischen KI.
           </p>
         </div>
       </div>
@@ -2093,18 +2099,18 @@
       <div class="list">
         <div class="card">
           <p class="lang-en">
-            My research asks how symbolic, structured knowledge can make large language model systems
-            more interpretable and controllable. Large language models know a great deal, but it is
-            often hard to trace how they reach a conclusion. Symbolic methods such as formal concept
-            analysis reason transparently, but they cannot judge facts by themselves. I combine the
+            My research asks how formal concept analysis can make what large language models know
+            checkable and repairable. Large language models know a great deal, but it is often hard to
+            trace how they reach a conclusion. Formal concept analysis reasons transparently, but it
+            cannot judge facts by itself. I combine the
             two: the model supplies the judgements, a formal structure draws the conclusion, and a
             person can inspect what the conclusion rests on.
           </p>
           <p class="lang-zh">
-            我关心的问题是：结构化的符号知识如何能让大语言模型系统变得更可解释、更可控。大语言模型知识丰富，但它的结论往往难以追溯；形式概念分析这类符号方法推理透明，却不能自己判断事实。我的研究把两者结合起来：由模型给出判断，由形式结构得出结论，让人可以检查结论的依据。
+            我的研究问题是：如何用形式概念分析，让大语言模型的知识可检验、可修正。大语言模型知识丰富，但它的结论往往难以追溯；形式概念分析推理透明，却不能自己判断事实。我把两者结合起来：由模型给出判断，由形式结构得出结论，让人可以检查结论的依据。
           </p>
           <p class="lang-de">
-            Meine Forschung fragt, wie symbolisches, strukturiertes Wissen Systeme auf Basis großer Sprachmodelle interpretierbarer und kontrollierbarer machen kann. Große Sprachmodelle wissen viel, doch wie sie zu einem Schluss kommen, lässt sich oft kaum nachvollziehen. Symbolische Methoden wie die Formale Begriffsanalyse schließen transparent, können Sachverhalte aber nicht selbst beurteilen. Ich verbinde beides: Das Modell liefert die Urteile, eine formale Struktur zieht den Schluss, und ein Mensch kann nachprüfen, worauf dieser beruht.
+            Meine Forschung fragt, wie die Formale Begriffsanalyse das Wissen großer Sprachmodelle überprüfbar und korrigierbar machen kann. Große Sprachmodelle wissen viel, doch wie sie zu einem Schluss kommen, lässt sich oft kaum nachvollziehen. Die Formale Begriffsanalyse schließt transparent, kann Sachverhalte aber nicht selbst beurteilen. Ich verbinde beides: Das Modell liefert die Urteile, eine formale Struktur zieht den Schluss, und ein Mensch kann nachprüfen, worauf dieser beruht.
           </p>
           <p class="lang-en">
             This question runs through my work on geography question answering with three-way concept
@@ -2125,25 +2131,15 @@
             under a concept, which attributes define it, and how concepts are ordered — a precise
             reference against which a model’s answers can be checked, so that the gaps and
             contradictions in its conceptual knowledge can be located and then corrected, not just
-            observed. This is the question I want to work on through my master’s and on into a Ph.D.
+            observed. Later I hope to carry the same idea over to agents, so that their decisions can be
+            checked against formal knowledge before they act. This is the work I want to pursue through
+            my master’s and on into a Ph.D.
           </p>
           <p class="lang-zh">
-            接下来，我希望用形式化的概念结构去审计和修正大语言模型的概念知识。概念格明确给出了一个概念包含哪些对象、由哪些属性定义，以及概念之间的层次关系——它可以作为一个精确的参照，用来检验模型的回答，从而定位模型概念知识中的缺失与矛盾，并进一步加以修正，而不只是指出问题。这是我希望在硕士阶段展开、并延续到博士阶段的问题。
+            接下来，我希望用形式化的概念结构去审计和修正大语言模型的概念知识。概念格明确给出了一个概念包含哪些对象、由哪些属性定义，以及概念之间的层次关系——它可以作为一个精确的参照，用来检验模型的回答，从而定位模型概念知识中的缺失与矛盾，并进一步加以修正，而不只是指出问题。再往后，我希望把同样的思路用到智能体上，让它的决策在行动之前就能对照形式化知识得到检验。这是我希望在硕士阶段展开、并延续到博士阶段的研究。
           </p>
           <p class="lang-de">
-            Künftig möchte ich formale Begriffsstrukturen nutzen, um das begriffliche Wissen großer Sprachmodelle zu prüfen und zu korrigieren. Ein Begriffsverband legt genau fest, welche Gegenstände unter einen Begriff fallen, welche Merkmale ihn bestimmen und wie die Begriffe geordnet sind – eine präzise Referenz, an der sich die Antworten eines Modells messen lassen, sodass Lücken und Widersprüche in seinem Begriffswissen gefunden und anschließend behoben werden können, statt sie nur festzustellen. Dieser Frage möchte ich im Masterstudium und darüber hinaus in einer Promotion nachgehen.
-          </p>
-          <p class="lang-en">
-            In the longer term, I hope to study large language models and agents through concept
-            lattices, neuro-symbolic methods, and logical reasoning, so that the reasoning of a model
-            follows explicit logic, and the decisions of an agent can be checked against formal
-            knowledge before it acts.
-          </p>
-          <p class="lang-zh">
-            更长远地看，我希望借助概念格、神经符号方法与逻辑推理来研究大语言模型和智能体：让模型的推理遵循明确的逻辑，让智能体的决策在行动之前就能对照形式化知识得到检验。
-          </p>
-          <p class="lang-de">
-            Langfristig möchte ich große Sprachmodelle und Agenten mithilfe von Begriffsverbänden, neurosymbolischen Methoden und logischem Schließen untersuchen, damit das Schließen eines Modells einer expliziten Logik folgt und sich die Entscheidungen eines Agenten an formalem Wissen prüfen lassen, bevor er handelt.
+            Künftig möchte ich formale Begriffsstrukturen nutzen, um das begriffliche Wissen großer Sprachmodelle zu prüfen und zu korrigieren. Ein Begriffsverband legt genau fest, welche Gegenstände unter einen Begriff fallen, welche Merkmale ihn bestimmen und wie die Begriffe geordnet sind – eine präzise Referenz, an der sich die Antworten eines Modells messen lassen, sodass Lücken und Widersprüche in seinem Begriffswissen gefunden und anschließend behoben werden können, statt sie nur festzustellen. Später möchte ich denselben Gedanken auf Agenten übertragen, damit sich ihre Entscheidungen an formalem Wissen prüfen lassen, bevor sie handeln. Diesen Fragen möchte ich im Masterstudium und darüber hinaus in einer Promotion nachgehen.
           </p>
         </div>
       </div>
@@ -2167,6 +2163,9 @@
             <span class="publication-meta lang-zh"><em>ACM Computing Surveys</em></span>
             <span class="publication-meta lang-de"><em>ACM Computing Surveys</em></span>
           </div>
+          <div class="pub-links" role="group" aria-label="Paper links / 论文链接">
+            <a class="pub-btn" href="https://github.com/dank666/NeSy-Database" target="_blank" rel="noopener"><span class="lang-en">Data</span><span class="lang-zh">数据</span><span class="lang-de">Daten</span></a>
+          </div>
         </div>
         <div class="publication-item pub-card">
           <div class="publication-title lang-en">When Is Voting Enough? Fusing the Judgements of Large Language Models on Single and Set-Valued Answers</div>
@@ -2179,6 +2178,9 @@
             <span class="publication-meta lang-zh"><em>Information Sciences</em></span>
             <span class="publication-meta lang-de"><em>Information Sciences</em></span>
           </div>
+          <div class="pub-links" role="group" aria-label="Paper links / 论文链接">
+            <a class="pub-btn" href="https://doi.org/10.5281/zenodo.23759875" target="_blank" rel="noopener"><span class="lang-en">Data</span><span class="lang-zh">数据</span><span class="lang-de">Daten</span></a>
+          </div>
         </div>
         <div class="publication-item pub-card">
           <div class="publication-title lang-en">Leveraging Large Language Model and Three-Way Concept Analysis for Automated Geography Multiple-Choice Question Answering</div>
@@ -2190,6 +2192,9 @@
             <span class="publication-meta lang-en"><em>Applied Soft Computing</em></span>
             <span class="publication-meta lang-zh"><em>Applied Soft Computing</em></span>
             <span class="publication-meta lang-de"><em>Applied Soft Computing</em></span>
+          </div>
+          <div class="pub-links" role="group" aria-label="Paper links / 论文链接">
+            <a class="pub-btn" href="https://github.com/dank666/GeoMCQ-3WCA" target="_blank" rel="noopener"><span class="lang-en">Code</span><span class="lang-zh">代码</span><span class="lang-de">Code</span></a>
           </div>
         </div>
         <span class="sr-only" id="bibStatus" role="status" aria-live="polite"></span>
@@ -2356,6 +2361,37 @@
 
       <!-- BEGIN GENERATED: projects — edit data/content.mjs, then run "node tools/build.mjs" -->
       <div class="list">
+        <div class="card">
+          <h3 class="lang-en">Geography Question Answering with LLMs and Three-Way Concept Analysis</h3>
+          <h3 class="lang-zh">基于大语言模型与三支概念分析的地理试题自动解答系统</h3>
+          <h3 class="lang-de">Beantwortung von Geographiefragen mit großen Sprachmodellen und Drei-Wege-Begriffsanalyse</h3>
+          <p class="project-tagline lang-en">Research assistantship at Shaanxi Normal University · since Jun 2025</p>
+          <p class="project-tagline lang-zh">陕西师范大学科研助理 · 2025 年 6 月起</p>
+          <p class="project-tagline lang-de">Forschungshilfskraft an der Shaanxi Normal University · seit Juni 2025</p>
+          <p class="lang-en">A large language model supplies the judgements and three-way concept analysis makes the decision, with a dictionary of 7,685 entries built from the national geography curriculum standard as the model’s reference. Because the answer is computed from the judgements, every answer can be traced back to them. On multiple-choice questions it is more accurate than the same models answering directly (80.6–94.0% against 71.0–85.0%).</p>
+          <p class="lang-zh">由大语言模型给出判断，由三支概念分析作出决定；模型判断时参照一部依据《普通高中地理课程标准》构建的词典（7,685 个词条）。答案是从这些判断中计算出来的，因此每个答案都能追溯到它的依据。在多选题上，它比同一模型直接作答更准确（80.6%–94.0%，直接作答为 71.0%–85.0%）。</p>
+          <p class="lang-de">Ein großes Sprachmodell liefert die Urteile, die Drei-Wege-Begriffsanalyse trifft die Entscheidung; als Referenz dient dem Modell ein Wörterbuch mit 7.685 Einträgen, das aus dem nationalen Lehrplan für Geographie aufgebaut wurde. Da die Antwort aus den Urteilen berechnet wird, lässt sich jede Antwort auf sie zurückführen. Bei Mehrfachauswahlfragen ist das System genauer als dieselben Modelle bei direkter Beantwortung (80,6–94,0 % gegenüber 71,0–85,0 %).</p>
+          <figure class="flow">
+            <ol class="flow-steps">
+              <li class="flow-step">
+                <span class="flow-kicker"><span class="lang-en">LLM</span><span class="lang-zh">大语言模型</span><span class="lang-de">LLM</span></span>
+                <span class="flow-title"><span class="lang-en">States the conditions a correct answer must meet</span><span class="lang-zh">写出正确答案须满足的条件</span><span class="lang-de">Nennt die Bedingungen für eine richtige Antwort</span></span>
+              </li>
+              <li class="flow-step">
+                <span class="flow-kicker"><span class="lang-en">LLM + dictionary</span><span class="lang-zh">大语言模型 + 课标词典</span><span class="lang-de">LLM + Wörterbuch</span></span>
+                <span class="flow-title"><span class="lang-en">Judges each option: satisfied, violated or undetermined</span><span class="lang-zh">判断每个选项：满足、违反或无法确定</span><span class="lang-de">Beurteilt jede Option: erfüllt, verletzt oder offen</span></span>
+              </li>
+              <li class="flow-step">
+                <span class="flow-kicker"><span class="lang-en">Formal structure</span><span class="lang-zh">形式结构</span><span class="lang-de">Formale Struktur</span></span>
+                <span class="flow-title"><span class="lang-en">Takes the answer from the three-way concepts</span><span class="lang-zh">从三支概念中得出答案</span><span class="lang-de">Entnimmt die Antwort den Drei-Wege-Begriffen</span></span>
+              </li>
+            </ol>
+            <figcaption><span class="lang-en">The model judges, the formal structure decides. Questions the three-way regions leave open go to a second stage.</span><span class="lang-zh">模型负责判断，形式结构负责决定。三支区域无法确定的题目交给第二阶段处理。</span><span class="lang-de">Das Modell urteilt, die formale Struktur entscheidet. Fragen, die die Drei-Wege-Bereiche offenlassen, gehen in eine zweite Stufe.</span></figcaption>
+          </figure>
+          <p class="project-links">
+            <a href="https://github.com/dank666/GeoMCQ-3WCA"><span class="lang-en">Code and data on GitHub →</span><span class="lang-zh">GitHub 上的代码和数据 →</span><span class="lang-de">Code und Daten auf GitHub →</span></a>
+          </p>
+        </div>
         <div class="card">
           <h3 class="lang-en">NextScience — AI Research Platform for Early-Career Scientists</h3>
           <h3 class="lang-zh">NextScience —— 面向早期科研人员的 AI 研究平台</h3>

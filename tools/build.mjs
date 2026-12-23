@@ -108,18 +108,19 @@ const STATUS = {
   published: { en: 'Published', zh: '已发表', de: 'Veröffentlicht' }
 };
 
-// key in `links`, English label, Chinese label
+// key in `links`, then its label in English, Chinese and German
 const LINK_KINDS = [
-  ['pdf', 'PDF', 'PDF'],
-  ['arxiv', 'arXiv', 'arXiv'],
-  ['code', 'Code', '代码'],
-  ['bibtex', 'BibTeX', 'BibTeX']
+  ['pdf', 'PDF', 'PDF', 'PDF'],
+  ['arxiv', 'arXiv', 'arXiv', 'arXiv'],
+  ['code', 'Code', '代码', 'Code'],
+  ['data', 'Data', '数据', 'Daten'],
+  ['bibtex', 'BibTeX', 'BibTeX', 'BibTeX']
 ];
 
 function renderLinks(links = {}) {
-  const buttons = LINK_KINDS.map(([key, en, zh]) => {
+  const buttons = LINK_KINDS.map(([key, en, zh, de]) => {
     const value = String(links[key] || '').trim();
-    const label = en === zh ? en : spans({ en, zh });
+    const label = en === zh && en === de ? en : spans({ en, zh, de });
     if (!value) {
       if (!data.SHOW_PLACEHOLDER_LINKS) return '';
       return `<span class="pub-btn is-soon" aria-disabled="true" title="Available after publication / 论文发表后提供">${label}</span>`;

@@ -54,6 +54,7 @@ export const news = [
 //
 // `links` holds the buttons under each card. Fill them in once the paper is out:
 //   pdf, arxiv, code   a URL
+//   data               a URL of the released data (a dataset record, a repository)
 //   bibtex             the BibTeX entry itself (the button copies it to the clipboard)
 // Only the links you have filled in are shown. Set SHOW_PLACEHOLDER_LINKS to
 // true to show the empty ones too, as quiet "coming soon" placeholders.
@@ -74,7 +75,7 @@ export const publications = [
       zh: "<em>ACM Computing Surveys</em>",
       de: "<em>ACM Computing Surveys</em>"
     },
-    links: { pdf: "", arxiv: "", code: "", bibtex: "" }
+    links: { data: "https://github.com/dank666/NeSy-Database" }
   },
   {
     status: "under-review",
@@ -89,7 +90,7 @@ export const publications = [
       zh: "<em>Information Sciences</em>",
       de: "<em>Information Sciences</em>"
     },
-    links: { pdf: "", arxiv: "", code: "", bibtex: "" }
+    links: { data: "https://doi.org/10.5281/zenodo.23759875" }
   },
   {
     status: "under-review",
@@ -104,7 +105,7 @@ export const publications = [
       zh: "<em>Applied Soft Computing</em>",
       de: "<em>Applied Soft Computing</em>"
     },
-    links: { pdf: "", arxiv: "", code: "", bibtex: "" }
+    links: { code: "https://github.com/dank666/GeoMCQ-3WCA" }
   },
 ];
 
@@ -188,6 +189,48 @@ export const awards = [
 //   links      [{ label, href }]
 //   gallery    screenshots: [{ src, alt, width, height }]
 export const projects = [
+  {
+    title: {
+      en: "Geography Question Answering with LLMs and Three-Way Concept Analysis",
+      zh: "基于大语言模型与三支概念分析的地理试题自动解答系统",
+      de: "Beantwortung von Geographiefragen mit großen Sprachmodellen und Drei-Wege-Begriffsanalyse"
+    },
+    tagline: {
+      en: "Research assistantship at Shaanxi Normal University · since Jun 2025",
+      zh: "陕西师范大学科研助理 · 2025 年 6 月起",
+      de: "Forschungshilfskraft an der Shaanxi Normal University · seit Juni 2025"
+    },
+    description: {
+      en: "A large language model supplies the judgements and three-way concept analysis makes the decision, with a dictionary of 7,685 entries built from the national geography curriculum standard as the model’s reference. Because the answer is computed from the judgements, every answer can be traced back to them. On multiple-choice questions it is more accurate than the same models answering directly (80.6–94.0% against 71.0–85.0%).",
+      zh: "由大语言模型给出判断，由三支概念分析作出决定；模型判断时参照一部依据《普通高中地理课程标准》构建的词典（7,685 个词条）。答案是从这些判断中计算出来的，因此每个答案都能追溯到它的依据。在多选题上，它比同一模型直接作答更准确（80.6%–94.0%，直接作答为 71.0%–85.0%）。",
+      de: "Ein großes Sprachmodell liefert die Urteile, die Drei-Wege-Begriffsanalyse trifft die Entscheidung; als Referenz dient dem Modell ein Wörterbuch mit 7.685 Einträgen, das aus dem nationalen Lehrplan für Geographie aufgebaut wurde. Da die Antwort aus den Urteilen berechnet wird, lässt sich jede Antwort auf sie zurückführen. Bei Mehrfachauswahlfragen ist das System genauer als dieselben Modelle bei direkter Beantwortung (80,6–94,0 % gegenüber 71,0–85,0 %)."
+    },
+    figure: {
+      type: "flow",
+      steps: [
+        {
+          label: { en: "LLM", zh: "大语言模型", de: "LLM" },
+          title: { en: "States the conditions a correct answer must meet", zh: "写出正确答案须满足的条件", de: "Nennt die Bedingungen für eine richtige Antwort" }
+        },
+        {
+          label: { en: "LLM + dictionary", zh: "大语言模型 + 课标词典", de: "LLM + Wörterbuch" },
+          title: { en: "Judges each option: satisfied, violated or undetermined", zh: "判断每个选项：满足、违反或无法确定", de: "Beurteilt jede Option: erfüllt, verletzt oder offen" }
+        },
+        {
+          label: { en: "Formal structure", zh: "形式结构", de: "Formale Struktur" },
+          title: { en: "Takes the answer from the three-way concepts", zh: "从三支概念中得出答案", de: "Entnimmt die Antwort den Drei-Wege-Begriffen" }
+        }
+      ],
+      caption: {
+        en: "The model judges, the formal structure decides. Questions the three-way regions leave open go to a second stage.",
+        zh: "模型负责判断，形式结构负责决定。三支区域无法确定的题目交给第二阶段处理。",
+        de: "Das Modell urteilt, die formale Struktur entscheidet. Fragen, die die Drei-Wege-Bereiche offenlassen, gehen in eine zweite Stufe."
+      }
+    },
+    links: [
+      { label: { en: "Code and data on GitHub →", zh: "GitHub 上的代码和数据 →", de: "Code und Daten auf GitHub →" }, href: "https://github.com/dank666/GeoMCQ-3WCA" }
+    ]
+  },
   {
     title: {
       en: "NextScience — AI Research Platform for Early-Career Scientists",
